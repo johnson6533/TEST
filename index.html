@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>大寶 &amp; 小寶 100 天快樂</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +20,7 @@
         }
         .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
         .card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
             border-radius: 22px;
             padding: 22px 18px;
@@ -34,6 +37,16 @@
             padding: 6px 14px;
             border-radius: 999px;
             margin-bottom: 10px;
+        }
+        .ver-tag {
+            display: inline-block;
+            margin-left: 6px;
+            background: #fff3f6;
+            color: #9e6b78;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #f7ccd7;
         }
         h1 { font-size: 1.65rem; color: #d64d75; margin-bottom: 8px; line-height: 1.3; }
         h2 { color: #d64d75; margin-bottom: 12px; font-size: 1.18rem; }
@@ -61,7 +74,6 @@
             box-shadow: 0 6px 16px rgba(214, 77, 117, 0.28);
             touch-action: manipulation;
         }
-        .btn:hover { transform: translateY(-2px); }
         .btn:active { transform: scale(0.95); }
         .btn-soft { background: #fff0f4; color: #c93b65; box-shadow: none; border: 1px solid #ffc2d1; }
         .note-box {
@@ -70,7 +82,7 @@
             min-height: 56px; display: flex; align-items: center; justify-content: center; line-height: 1.6;
         }
         .playground {
-            position: relative; height: 150px; margin-top: 12px;
+            position: relative; height: 155px; margin-top: 12px;
             background: #fff8fa; border: 1px dashed #ffc2d1; border-radius: 16px; overflow: hidden;
         }
         .playground-btn { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
@@ -101,6 +113,10 @@
         .msg-author { font-size: 0.85rem; font-weight: bold; color: #d64d75; }
         .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; }
         .heart-counter { margin-top: 12px; font-size: 0.9rem; color: #8c6b73; }
+        .err-banner {
+            display: none; background: #ffe3e3; color: #9b1c1c; border: 1px solid #f8b4b4;
+            border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; text-align: left;
+        }
         .heart {
             position: fixed; bottom: -20px; font-size: 20px; color: #ff758f;
             pointer-events: none; animation: floatUp linear forwards; z-index: 10;
@@ -123,9 +139,14 @@
 </head>
 <body>
     <div class="container">
+        <div class="err-banner" id="errBanner"></div>
+
         <div class="card">
-            <div class="badge" id="milestoneBadge">100 天紀念日快樂</div>
-            <h1 id="pageTitle"></h1>
+            <div>
+                <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
+                <span class="ver-tag">v1.3</span>
+            </div>
+            <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
             <div class="timer">
                 <div class="time-box"><div class="time-num" id="days">100</div><div class="time-label">天</div></div>
@@ -145,27 +166,27 @@
         <div class="card">
             <h2>100 天特權：今晚誰付錢？</h2>
             <div class="playground" id="playground">
-                <button class="btn playground-btn" id="yesBtn" onclick="chooseYes()">大寶請客</button>
-                <button class="btn btn-soft playground-btn" id="runawayBtn">AA 制（點這裡）</button>
+                <button type="button" class="btn playground-btn" id="yesBtn">大寶請客</button>
+                <button type="button" class="btn btn-soft playground-btn" id="runawayBtn">AA 制（點這裡）</button>
             </div>
             <div class="note-box" id="prankMsg">百日限定特權，按按看就知道有沒有用</div>
         </div>
 
         <div class="card">
-            <h2 id="letterTitle"></h2>
-            <button class="btn btn-soft" onclick="toggleLetter()" id="letterBtn">打開百日信封</button>
+            <h2 id="letterTitle">給小寶的一封 100 天小信</h2>
+            <button type="button" class="btn btn-soft" id="letterBtn">打開百日信封</button>
             <div class="letter-box" id="letterBox"></div>
         </div>
 
         <div class="card">
             <h2>抽一句想對妳說的話</h2>
-            <button class="btn" onclick="showRandomNote()">點我抽小紙條</button>
+            <button type="button" class="btn" id="noteBtn">點我抽小紙條</button>
             <div class="note-box" id="noteBox">按一下上面的按鈕看看今天的話</div>
         </div>
 
         <div class="card">
             <h2>100 天慶祝小任務轉盤</h2>
-            <button class="btn btn-soft" onclick="pickDateIdea()">抽今天怎麼慶祝</button>
+            <button type="button" class="btn btn-soft" id="dateBtn">抽今天怎麼慶祝</button>
             <div class="note-box" id="dateBox">還沒抽任務，點一下決定今晚行程</div>
         </div>
 
@@ -176,7 +197,7 @@
 
         <div class="card">
             <h2>悄悄話留言板</h2>
-            <form onsubmit="submitMessage(event)">
+            <form id="msgForm">
                 <div class="form-row">
                     <input type="text" id="authorInput" placeholder="暱稱（例如：小寶）" maxlength="20" required>
                 </div>
@@ -189,188 +210,229 @@
         </div>
 
         <div class="card">
-            <button class="btn" onclick="burstHearts(18)">點我放滿愛心</button>
+            <button type="button" class="btn" id="heartBtn">點我放滿愛心</button>
             <div class="heart-counter">累計送出愛心：<strong id="heartCount">0</strong> 顆</div>
         </div>
     </div>
 
     <script>
-        // ====== 可以在這裡修改你們的專屬資料 ======
-        const CONFIG = {
-            title: "大寶 & 小寶 100 天快樂",
-            startDate: "2026-09-13T00:00:00", // 對應 2026/12/22 為第 100 天；可改成實際起算日
-            milestoneTarget: 100,
-            nextTarget: 200,
-            letterTitle: "給小寶的一封 100 天小信",
-            letterBody:
-                "不知不覺就一起走到第 100 天了。\n" +
-                "謝謝妳總是在我忙完、累的時候給我一個很穩的依靠，" +
-                "也謝謝妳把我們的日常過得這麼有溫度。\n" +
-                "今天不用想太多，我們就好好慶祝這第一個 100 天吧！",
-            dateIdeas: [
-                "去吃一頓想吃很久的口袋名單",
-                "一起做熱呼呼的湯圓或沾花生粉的麻糬",
-                "晚上去河堤或公園散步聊天，不看手機",
-                "挑幾張這 100 天的照片印出來或整理成相簿",
-                "各自幫對方寫三件這 100 天最喜歡的小事",
-            ],
-            memories: [
-                { date: "Day 1", title: "正式在一起的日子", desc: "從這天起，日常多了一個最重要的名字。" },
-                { date: "Day 30", title: "滿一個月", desc: "謝謝妳下班總是來接我、陪我吃飯散步。" },
-                { date: "Day 45", title: "一起去東京旅行", desc: "在明治神宮抽籤、一起逛街的每一刻都超開心。" },
-                { date: "Day 100", title: "一百天紀念日", desc: "未來的每個 100 天，也想繼續牽著妳的手一起過。" },
-            ],
-            notes: [
-                "謝謝妳每次下班都來接我，看到妳的那一刻整天都不累了。",
-                "有妳在身邊，連最平凡的日子都變得很值得期待。",
-                "100 天只是開始，後面還有好多個 100 天等著我們。",
-                "不管今天多忙，想到回家可以跟妳聊天就覺得超幸福。",
-                "謝謝妳對我的家人也這麼暖，真的覺得自己很幸運遇見妳。",
-            ],
-            defaultMessages: [
-                { author: "大寶", text: "100 天快樂，謝謝妳一直陪著我。" },
-            ],
-        };
-        // ==========================================
+        (function () {
+            window.addEventListener("error", function (e) {
+                var b = document.getElementById("errBanner");
+                if (b) {
+                    b.style.display = "block";
+                    b.textContent = "腳本錯誤：" + (e.message || "未知錯誤");
+                }
+            });
 
-        document.title = CONFIG.title;
-        document.getElementById("pageTitle").innerText = CONFIG.title;
-        document.getElementById("letterTitle").innerText = CONFIG.letterTitle;
-        document.getElementById("letterBox").innerText = CONFIG.letterBody;
+            var CONFIG = {
+                title: "大寶 & 小寶 100 天快樂",
+                startDate: "2026-09-13T00:00:00",
+                milestoneTarget: 100,
+                nextTarget: 200,
+                letterTitle: "給小寶的一封 100 天小信",
+                letterBody:
+                    "不知不覺就一起走到第 100 天了。\n" +
+                    "謝謝妳總是在我忙完、累的時候給我一個很穩的依靠，" +
+                    "也謝謝妳把我們的日常過得這麼有溫度。\n" +
+                    "今天不用想太多，我們就好好慶祝這第一個 100 天吧！",
+                dateIdeas: [
+                    "去吃一頓想吃很久的口袋名單",
+                    "一起做熱呼呼的湯圓或沾花生粉的麻糬",
+                    "晚上去河堤或公園散步聊天，不看手機",
+                    "挑幾張這 100 天的照片印出來或整理成相簿",
+                    "各自幫對方寫三件這 100 天最喜歡的小事"
+                ],
+                memories: [
+                    { date: "Day 1", title: "正式在一起的日子", desc: "從這天起，日常多了一個最重要的名字。" },
+                    { date: "Day 30", title: "滿一個月", desc: "謝謝妳下班總是來接我、陪我吃飯散步。" },
+                    { date: "Day 45", title: "一起去東京旅行", desc: "在明治神宮抽籤、一起逛街的每一刻都超開心。" },
+                    { date: "Day 100", title: "一百天紀念日", desc: "未來的每個 100 天，也想繼續牽著妳的手一起過。" }
+                ],
+                notes: [
+                    "謝謝妳每次下班都來接我，看到妳的那一刻整天都不累了。",
+                    "有妳在身邊，連最平凡的日子都變得很值得期待。",
+                    "100 天只是開始，後面還有好多個 100 天等著我們。",
+                    "不管今天多忙，想到回家可以跟妳聊天就覺得超幸福。",
+                    "謝謝妳對我的家人也這麼暖，真的覺得自己很幸運遇見妳。"
+                ],
+                defaultMessages: [
+                    { author: "大寶", text: "100 天快樂，謝謝妳一直陪著我。" }
+                ]
+            };
 
-        const startDate = new Date(CONFIG.startDate).getTime();
-        const MSG_KEY = "love_100_messages";
-        const HEART_KEY = "love_100_hearts";
+            var MSG_KEY = "love_100_messages_v13";
+            var HEART_KEY = "love_100_hearts_v13";
+            var memStore = { msgs: null };
 
-        let heartCount = Number(localStorage.getItem(HEART_KEY) || "0");
-        document.getElementById("heartCount").innerText = heartCount;
-
-        function escapeHtml(str) {
-            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        }
-
-        // 渲染時光軸
-        document.getElementById("timeline").innerHTML = CONFIG.memories.map(m => `
-            <div class="memory">
-                <div class="memory-date">${escapeHtml(m.date)}</div>
-                <div class="memory-title">${escapeHtml(m.title)}</div>
-                <div class="memory-desc">${escapeHtml(m.desc)}</div>
-            </div>
-        `).join("");
-
-        // 計時器
-        function updateTimer() {
-            const diff = Math.max(0, Date.now() - startDate);
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            document.getElementById("days").innerText = days;
-            document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
-            document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
-
-            const badge = document.getElementById("milestoneBadge");
-            const status = document.getElementById("milestoneStatus");
-            if (days === CONFIG.milestoneTarget) {
-                badge.innerText = "今天剛好第 100 天・紀念日快樂";
-                status.innerText = "100 天里程碑正式達成";
-            } else if (days > CONFIG.milestoneTarget) {
-                badge.innerText = `已走過 ${days} 天・100 天里程碑達成`;
-                status.innerText = "第一個 100 天已解鎖";
-            } else {
-                badge.innerText = `距離 100 天還有 ${CONFIG.milestoneTarget - days} 天`;
-                status.innerText = `已走過 ${days} 天`;
+            function storageGet(k) {
+                try { return window.localStorage.getItem(k); } catch (_) { return null; }
+            }
+            function storageSet(k, v) {
+                try { window.localStorage.setItem(k, v); } catch (_) {}
+            }
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
             }
 
-            const pct = Math.min(100, Math.max(0, (days / CONFIG.nextTarget) * 100));
-            document.getElementById("progressFill").style.width = pct + "%";
-            document.getElementById("progressText").innerText = `往 ${CONFIG.nextTarget} 天前進（${days}/${CONFIG.nextTarget} 天）`;
-        }
-        setInterval(updateTimer, 1000);
-        updateTimer();
+            document.title = CONFIG.title;
+            document.getElementById("pageTitle").textContent = CONFIG.title;
+            document.getElementById("letterTitle").textContent = CONFIG.letterTitle;
+            document.getElementById("letterBox").textContent = CONFIG.letterBody;
 
-        // 亂跑按鈕
-        const playground = document.getElementById("playground");
-        const runawayBtn = document.getElementById("runawayBtn");
-        const prankMsg = document.getElementById("prankMsg");
-        const runawayTexts = [
-            "AA 制（點這裡）", "今天不算喔～", "100 天免死金牌啟動",
-            "先追到再說", "按左邊比較快啦", "好啦下次再 AA"
-        ];
-        let dodgeCount = 0;
+            var heartCount = Number(storageGet(HEART_KEY) || "0");
+            if (!isFinite(heartCount) || heartCount < 0) heartCount = 0;
+            document.getElementById("heartCount").textContent = String(heartCount);
 
-        function moveRunawayButton(e) {
-            if (e) e.preventDefault();
-            dodgeCount += 1;
-            const pad = 10;
-            const maxX = Math.max(pad, playground.clientWidth - runawayBtn.offsetWidth - pad);
-            const maxY = Math.max(pad, playground.clientHeight - runawayBtn.offsetHeight - pad);
-            runawayBtn.style.transform = "none";
-            runawayBtn.style.left = Math.floor(pad + Math.random() * (maxX - pad)) + "px";
-            runawayBtn.style.top = Math.floor(pad + Math.random() * (maxY - pad)) + "px";
-            runawayBtn.innerText = runawayTexts[Math.min(dodgeCount, runawayTexts.length - 1)];
-            prankMsg.innerText = dodgeCount >= 5
-                ? "這按鈕滑得跟什麼一樣，算了今晚我請客！"
-                : `閃避成功第 ${dodgeCount} 次！再試試看？`;
-        }
-        runawayBtn.addEventListener("mouseenter", moveRunawayButton);
-        runawayBtn.addEventListener("touchstart", moveRunawayButton, { passive: false });
-        runawayBtn.addEventListener("click", moveRunawayButton);
+            document.getElementById("timeline").innerHTML = CONFIG.memories.map(function (m) {
+                return '<div class="memory">' +
+                    '<div class="memory-date">' + escapeHtml(m.date) + "</div>" +
+                    '<div class="memory-title">' + escapeHtml(m.title) + "</div>" +
+                    '<div class="memory-desc">' + escapeHtml(m.desc) + "</div>" +
+                    "</div>";
+            }).join("");
 
-        function chooseYes() {
-            prankMsg.innerText = "成交！今晚這頓算我的，祝我們 100 天快樂";
-            burstHearts(20);
-        }
+            var startMs = new Date(CONFIG.startDate).getTime();
+            function updateTimer() {
+                var diff = Math.max(0, Date.now() - startMs);
+                var days = Math.floor(diff / 86400000);
+                document.getElementById("days").textContent = String(days);
+                document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24));
+                document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60));
+                document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60));
 
-        // 信封開關
-        function toggleLetter() {
-            const box = document.getElementById("letterBox");
-            const btn = document.getElementById("letterBtn");
-            const isOpen = box.classList.toggle("open");
-            btn.innerText = isOpen ? "收起百日信封" : "打開百日信封";
-            if (isOpen) burstHearts(8);
-        }
+                var badge = document.getElementById("milestoneBadge");
+                var status = document.getElementById("milestoneStatus");
+                if (days === CONFIG.milestoneTarget) {
+                    badge.textContent = "今天剛好第 100 天・紀念日快樂";
+                    status.textContent = "100 天里程碑正式達成";
+                } else if (days > CONFIG.milestoneTarget) {
+                    badge.textContent = "已走過 " + days + " 天・100 天里程碑達成";
+                    status.textContent = "第一個 100 天已解鎖";
+                } else {
+                    badge.textContent = "距離 100 天還有 " + (CONFIG.milestoneTarget - days) + " 天";
+                    status.textContent = "已走過 " + days + " 天";
+                }
 
-        // 隨機抽籤
-        function pickFromList(list, boxId, lastKey) {
-            if (!list.length) return;
-            const prev = Number(sessionStorage.getItem(lastKey) ?? -1);
-            let idx;
-            do { idx = Math.floor(Math.random() * list.length); } while (list.length > 1 && idx === prev);
-            sessionStorage.setItem(lastKey, String(idx));
-            document.getElementById(boxId).innerText = list[idx];
-            spawnHeart();
-        }
-        function showRandomNote() { pickFromList(CONFIG.notes, "noteBox", "last_note_idx"); }
-        function pickDateIdea() { pickFromList(CONFIG.dateIdeas, "dateBox", "last_date_idx"); }
-
-        // 愛心特效
-        function spawnHeart() {
-            const heart = document.createElement("div");
-            heart.className = "heart";
-            heart.innerText = ["♥", "♡", "❤"][Math.floor(Math.random() * 3)];
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.fontSize = (16 + Math.random() * 18) + "px";
-            heart.style.animationDuration = (3 + Math.random() * 2.5) + "s";
-            document.body.appendChild(heart);
-            setTimeout(() => heart.remove(), 5500);
-            heartCount += 1;
-            localStorage.setItem(HEART_KEY, String(heartCount));
-            document.getElementById("heartCount").innerText = heartCount;
-        }
-        function burstHearts(count) {
-            for (let i = 0; i < count; i++) setTimeout(spawnHeart, i * 80);
-        }
-
-        // 留言板（存 localStorage）
-        function loadMessages() {
-            try {
-                const raw = localStorage.getItem(MSG_KEY);
-                if (!raw) return [...CONFIG.defaultMessages];
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed : [...CONFIG.defaultMessages];
-            } catch {
-                return [...CONFIG.defaultMessages];
+                var pct = Math.min(100, Math.max(0, (days / CONFIG.nextTarget) * 100));
+                document.getElementById("progressFill").style.width = pct + "%";
+                document.getElementById("progressText").textContent =
+                    "往 " + CONFIG.nextTarget + " 天前進（" + days + "/" + CONFIG.nextTarget + " 天）";
             }
-        }
-        function renderMessages() {
-            const list = loadMessages().slice().reverse();
-            document.getElementById("msgList").innerHTML = list.map(m
+            updateTimer();
+            setInterval(updateTimer, 1000);
+
+            function spawnHeart() {
+                var heart = document.createElement("div");
+                heart.className = "heart";
+                heart.textContent = ["♥", "♡", "❤"][Math.floor(Math.random() * 3)];
+                heart.style.left = (Math.random() * 100) + "vw";
+                heart.style.fontSize = (16 + Math.random() * 18) + "px";
+                heart.style.animationDuration = (3 + Math.random() * 2.5) + "s";
+                document.body.appendChild(heart);
+                setTimeout(function () { if (heart.parentNode) heart.parentNode.removeChild(heart); }, 5500);
+                heartCount += 1;
+                storageSet(HEART_KEY, String(heartCount));
+                document.getElementById("heartCount").textContent = String(heartCount);
+            }
+            function burstHearts(count) {
+                for (var i = 0; i < count; i++) {
+                    (function (delay) { setTimeout(spawnHeart, delay); })(i * 80);
+                }
+            }
+            document.getElementById("heartBtn").addEventListener("click", function () { burstHearts(18); });
+
+            var playground = document.getElementById("playground");
+            var runawayBtn = document.getElementById("runawayBtn");
+            var prankMsg = document.getElementById("prankMsg");
+            var runawayTexts = [
+                "AA 制（點這裡）", "今天不算喔～", "100 天免死金牌啟動",
+                "先追到再說", "按左邊比較快啦", "好啦下次再 AA"
+            ];
+            var dodgeCount = 0;
+
+            function moveRunawayButton() {
+                dodgeCount += 1;
+                var pad = 10;
+                var maxX = Math.max(pad, playground.clientWidth - runawayBtn.offsetWidth - pad);
+                var maxY = Math.max(pad, playground.clientHeight - runawayBtn.offsetHeight - pad);
+                runawayBtn.style.transform = "none";
+                runawayBtn.style.left = Math.floor(pad + Math.random() * (maxX - pad)) + "px";
+                runawayBtn.style.top = Math.floor(pad + Math.random() * (maxY - pad)) + "px";
+                runawayBtn.textContent = runawayTexts[Math.min(dodgeCount, runawayTexts.length - 1)];
+                prankMsg.textContent = dodgeCount >= 5
+                    ? "這按鈕滑得跟什麼一樣，算了今晚我請客！"
+                    : "閃避成功第 " + dodgeCount + " 次！再試試看？";
+            }
+            runawayBtn.addEventListener("mouseenter", moveRunawayButton);
+            runawayBtn.addEventListener("pointerdown", function (e) {
+                if (e.pointerType !== "mouse") moveRunawayButton();
+            });
+            runawayBtn.addEventListener("click", moveRunawayButton);
+
+            document.getElementById("yesBtn").addEventListener("click", function () {
+                prankMsg.textContent = "成交！今晚這頓算我的，祝我們 100 天快樂";
+                burstHearts(20);
+            });
+
+            document.getElementById("letterBtn").addEventListener("click", function () {
+                var box = document.getElementById("letterBox");
+                var btn = document.getElementById("letterBtn");
+                var isOpen = box.classList.toggle("open");
+                btn.textContent = isOpen ? "收起百日信封" : "打開百日信封";
+                if (isOpen) burstHearts(8);
+            });
+
+            var lastIdx = { note: -1, date: -1 };
+            function pickRandom(list, boxId, key) {
+                if (!list.length) return;
+                var idx = Math.floor(Math.random() * list.length);
+                if (list.length > 1 && idx === lastIdx[key]) idx = (idx + 1) % list.length;
+                lastIdx[key] = idx;
+                document.getElementById(boxId).textContent = list[idx];
+                spawnHeart();
+            }
+            document.getElementById("noteBtn").addEventListener("click", function () { pickRandom(CONFIG.notes, "noteBox", "note"); });
+            document.getElementById("dateBtn").addEventListener("click", function () { pickRandom(CONFIG.dateIdeas, "dateBox", "date"); });
+
+            function loadMessages() {
+                if (Array.isArray(memStore.msgs)) return memStore.msgs;
+                try {
+                    var raw = storageGet(MSG_KEY);
+                    var parsed = raw ? JSON.parse(raw) : CONFIG.defaultMessages;
+                    memStore.msgs = Array.isArray(parsed) ? parsed : CONFIG.defaultMessages.slice();
+                } catch (_) {
+                    memStore.msgs = CONFIG.defaultMessages.slice();
+                }
+                return memStore.msgs;
+            }
+            function renderMessages() {
+                var list = loadMessages().slice().reverse();
+                document.getElementById("msgList").innerHTML = list.map(function (m) {
+                    return '<div class="msg-item">' +
+                        '<div class="msg-author">' + escapeHtml(m.author) + "</div>" +
+                        '<div class="msg-text">' + escapeHtml(m.text) + "</div>" +
+                        "</div>";
+                }).join("");
+            }
+            document.getElementById("msgForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var author = document.getElementById("authorInput").value.trim().slice(0, 20);
+                var text = document.getElementById("textInput").value.trim().slice(0, 300);
+                if (!author || !text) return;
+                var msgs = loadMessages();
+                msgs.push({ author: author, text: text });
+                storageSet(MSG_KEY, JSON.stringify(msgs));
+                renderMessages();
+                document.getElementById("textInput").value = "";
+                burstHearts(6);
+            });
+            renderMessages();
+        })();
+    </script>
+</body>
+</html>
