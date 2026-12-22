@@ -18,7 +18,71 @@
             padding: 20px 14px 56px;
             -webkit-tap-highlight-color: transparent;
         }
+        /* 登入鎖定畫面 */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd6e3 0%, #fff5f8 55%, #fbcfe8 100%);
+        }
+        .lock-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 16px 38px rgba(214, 77, 117, 0.22);
+        }
+        .lock-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #ffe0e9;
+            color: #c93b65;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .lock-title { color: #d64d75; font-size: 1.4rem; margin-bottom: 6px; }
+        .lock-hint {
+            background: #fff4f7;
+            border: 1px dashed #ff9ebb;
+            color: #9e4b66;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            margin: 12px 0 16px;
+        }
+        .lock-input {
+            text-align: center;
+            letter-spacing: 0.28em;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .lock-err {
+            color: #c92a4b;
+            font-size: 0.88rem;
+            min-height: 22px;
+            margin-bottom: 8px;
+        }
+        .shake { animation: shakeX 0.32s ease; }
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
         .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+        .container.locked { display: none; }
         .card {
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
@@ -138,13 +202,37 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- 登入頁 -->
+    <div class="lock-screen" id="lockScreen">
+        <form class="lock-card" id="lockForm">
+            <div class="lock-icon">100</div>
+            <h2 class="lock-title">大寶 &amp; 小寶專屬入口</h2>
+            <p class="subtitle" style="margin-bottom: 10px;">輸入密碼後解鎖 100 天紀念網頁</p>
+            <div class="lock-hint">密碼提示：8 位數字，在一起第一天</div>
+            <input
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="8"
+                class="lock-input"
+                id="passInput"
+                placeholder="YYYYMMDD"
+                autocomplete="off"
+                required
+            >
+            <div class="lock-err" id="lockErr"></div>
+            <button type="submit" class="btn" style="width: 100%;">解鎖紀念日</button>
+        </form>
+    </div>
+
+    <!-- 主內容 -->
+    <div class="container locked" id="mainContainer">
         <div class="err-banner" id="errBanner"></div>
 
         <div class="card">
             <div>
                 <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
-                <span class="ver-tag">v1.3</span>
+                <span class="ver-tag">v1.4</span>
             </div>
             <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
@@ -212,11 +300,65 @@
         <div class="card">
             <button type="button" class="btn" id="heartBtn">點我放滿愛心</button>
             <div class="heart-counter">累計送出愛心：<strong id="heartCount">0</strong> 顆</div>
+            <div style="margin-top: 14px;">
+                <button type="button" class="btn btn-soft" id="lockAgainBtn">重新上鎖</button>
+            </div>
         </div>
     </div>
 
     <script>
         (function () {
+            var PASSCODE = "20260914";
+            var AUTH_KEY = "love_100_auth_v14";
+
+            var lockScreen = document.getElementById("lockScreen");
+            var lockForm = document.getElementById("lockForm");
+            var passInput = document.getElementById("passInput");
+            var lockErr = document.getElementById("lockErr");
+            var mainContainer = document.getElementById("mainContainer");
+
+            function isAuthed() {
+                try { return window.sessionStorage.getItem(AUTH_KEY) === "1"; } catch (_) { return false; }
+            }
+            function setAuthed(v) {
+                try {
+                    if (v) window.sessionStorage.setItem(AUTH_KEY, "1");
+                    else window.sessionStorage.removeItem(AUTH_KEY);
+                } catch (_) {}
+            }
+            function unlockView() {
+                lockScreen.style.display = "none";
+                mainContainer.classList.remove("locked");
+            }
+            function lockView() {
+                setAuthed(false);
+                mainContainer.classList.add("locked");
+                lockScreen.style.display = "flex";
+                passInput.value = "";
+                lockErr.textContent = "";
+            }
+
+            if (isAuthed()) {
+                unlockView();
+            }
+
+            lockForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var val = passInput.value.trim();
+                if (val === PASSCODE) {
+                    setAuthed(true);
+                    unlockView();
+                    burstHearts(14);
+                } else {
+                    lockErr.textContent = "密碼不對喔，再想一下在一起第一天～";
+                    var card = lockForm;
+                    card.classList.remove("shake");
+                    void card.offsetWidth;
+                    card.classList.add("shake");
+                    passInput.select();
+                }
+            });
+
             window.addEventListener("error", function (e) {
                 var b = document.getElementById("errBanner");
                 if (b) {
@@ -261,8 +403,8 @@
                 ]
             };
 
-            var MSG_KEY = "love_100_messages_v13";
-            var HEART_KEY = "love_100_hearts_v13";
+            var MSG_KEY = "love_100_messages_v14";
+            var HEART_KEY = "love_100_hearts_v14";
             var memStore = { msgs: null };
 
             function storageGet(k) {
@@ -345,6 +487,7 @@
                 }
             }
             document.getElementById("heartBtn").addEventListener("click", function () { burstHearts(18); });
+            document.getElementById("lockAgainBtn").addEventListener("click", lockView);
 
             var playground = document.getElementById("playground");
             var runawayBtn = document.getElementById("runawayBtn");
