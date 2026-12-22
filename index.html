@@ -14,8 +14,8 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, sans-serif;
-            background: linear-gradient(135deg, #ffe4ec 0%, #fff5f8 50%, #fde2e4 100%);
-            color: #4a353a;
+            background: linear-gradient(135deg, #dcf8b6 0%, #f4fce8 50%, #d2f3a8 100%);
+            color: #24406b;
             min-height: 100vh;
             overflow-x: hidden;
             padding: 20px 14px 56px;
@@ -30,36 +30,35 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: linear-gradient(135deg, #ffd6e3 0%, #fff5f8 55%, #fbcfe8 100%);
+            background: linear-gradient(135deg, #c9f29b 0%, #f3fbe6 55%, #b8e986 100%);
         }
         .lock-card {
             width: 100%;
             max-width: 400px;
             background: rgba(255, 255, 255, 0.96);
-            border-radius: 24px;
-            padding: 28px 22px;
+            border: 3px solid #2b508c;
+            border-radius: 26px;
+            padding: 24px 22px 28px;
             text-align: center;
-            box-shadow: 0 16px 38px rgba(214, 77, 117, 0.22);
+            box-shadow: 0 14px 0 rgba(43, 80, 140, 0.14);
         }
-        .lock-icon {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 12px;
-            border-radius: 50%;
-            background: #ffe0e9;
-            color: #c93b65;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
+        .kuchi-mascot {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 6px;
+            display: block;
+            animation: kuchiBounce 2.2s ease-in-out infinite;
         }
-        .lock-title { color: #d64d75; font-size: 1.4rem; margin-bottom: 6px; }
+        @keyframes kuchiBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(-2deg); }
+        }
+        .lock-title { color: #2b508c; font-size: 1.38rem; margin-bottom: 6px; }
         .lock-hint {
-            background: #fff4f7;
-            border: 1px dashed #ff9ebb;
-            color: #9e4b66;
-            border-radius: 12px;
+            background: #f5fce8;
+            border: 2px dashed #7cc13a;
+            color: #3f6f1a;
+            border-radius: 14px;
             padding: 10px 12px;
             font-size: 0.9rem;
             margin: 12px 0 16px;
@@ -72,10 +71,11 @@
             margin-bottom: 12px;
         }
         .lock-err {
-            color: #c92a4b;
+            color: #c93b3b;
             font-size: 0.88rem;
             min-height: 22px;
             margin-bottom: 8px;
+            font-weight: bold;
         }
         .shake { animation: shakeX 0.32s ease; }
         @keyframes shakeX {
@@ -87,124 +87,149 @@
         .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
         .container.locked { display: none; }
         .card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(10px);
-            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2.5px solid #2b508c;
+            border-radius: 24px;
             padding: 22px 18px;
             margin-bottom: 18px;
-            box-shadow: 0 10px 26px rgba(214, 114, 140, 0.16);
+            box-shadow: 0 8px 0 rgba(43, 80, 140, 0.1);
             text-align: center;
         }
         .badge {
             display: inline-block;
-            background: #ffe0e9;
-            color: #c93b65;
+            background: #fff3b0;
+            color: #2b508c;
+            border: 1.5px solid #2b508c;
             font-weight: bold;
             font-size: 0.82rem;
-            padding: 6px 14px;
+            padding: 5px 14px;
             border-radius: 999px;
             margin-bottom: 10px;
         }
         .ver-tag {
             display: inline-block;
             margin-left: 6px;
-            background: #fff3f6;
-            color: #9e6b78;
+            background: #eef9db;
+            color: #4c7c20;
             font-size: 0.75rem;
+            font-weight: bold;
             padding: 4px 10px;
             border-radius: 999px;
-            border: 1px solid #f7ccd7;
+            border: 1.5px solid #8fd14f;
         }
-        h1 { font-size: 1.65rem; color: #d64d75; margin-bottom: 8px; line-height: 1.3; }
-        h2 { color: #d64d75; margin-bottom: 12px; font-size: 1.18rem; }
-        .subtitle { color: #8c6b73; font-size: 0.92rem; margin-bottom: 18px; }
+        h1 { font-size: 1.62rem; color: #2b508c; margin-bottom: 6px; line-height: 1.3; }
+        h2 { color: #2b508c; margin-bottom: 12px; font-size: 1.18rem; }
+        .subtitle { color: #54728f; font-size: 0.92rem; margin-bottom: 16px; }
         .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-        .time-box { background: #fff0f4; border-radius: 14px; padding: 12px 4px; }
-        .time-num { font-size: 1.55rem; font-weight: bold; color: #d64d75; }
-        .time-label { font-size: 0.78rem; color: #8c6b73; margin-top: 4px; }
+        .time-box {
+            background: #eef9d8;
+            border: 2px solid #8fd14f;
+            border-radius: 16px;
+            padding: 12px 4px;
+        }
+        .time-num { font-size: 1.55rem; font-weight: bold; color: #2b508c; }
+        .time-label { font-size: 0.78rem; color: #4c7c20; margin-top: 4px; font-weight: bold; }
         .progress-wrap { margin-top: 18px; text-align: left; }
         .progress-meta {
             display: flex; justify-content: space-between; font-size: 0.82rem;
-            color: #8c6b73; margin-bottom: 6px; gap: 8px;
+            color: #4c7c20; margin-bottom: 6px; gap: 8px; font-weight: bold;
         }
-        .progress-bar { width: 100%; height: 11px; background: #ffe5ec; border-radius: 999px; overflow: hidden; }
+        .progress-bar {
+            width: 100%; height: 13px; background: #e8f5d3;
+            border: 2px solid #2b508c; border-radius: 999px; overflow: hidden;
+        }
         .progress-fill {
             height: 100%; width: 0%;
-            background: linear-gradient(90deg, #ff8fab, #d64d75);
+            background: linear-gradient(90deg, #a7e05b, #f7e65e);
             transition: width 0.5s ease;
         }
         .btn {
-            background: linear-gradient(135deg, #ff758f, #d64d75);
-            color: white; border: none; border-radius: 999px; padding: 11px 22px;
-            font-size: 0.96rem; font-weight: bold; cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            box-shadow: 0 6px 16px rgba(214, 77, 117, 0.28);
+            background: #96d645;
+            color: #1f3b66;
+            border: 2.5px solid #2b508c;
+            border-radius: 999px;
+            padding: 10px 22px;
+            font-size: 0.96rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 4px 0 #2b508c;
             touch-action: manipulation;
         }
-        .btn:active { transform: scale(0.95); }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b508c; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-soft { background: #fff0f4; color: #c93b65; box-shadow: none; border: 1px solid #ffc2d1; }
+        .btn-soft {
+            background: #fff9cc;
+            color: #2b508c;
+            border: 2px solid #2b508c;
+            box-shadow: 0 3px 0 rgba(43, 80, 140, 0.25);
+        }
         .note-box {
-            margin-top: 14px; padding: 14px 16px; background: #fff7fa;
-            border-left: 4px solid #ff758f; border-radius: 12px; font-size: 0.98rem;
-            min-height: 56px; display: flex; align-items: center; justify-content: center; line-height: 1.6;
+            margin-top: 14px; padding: 14px 16px; background: #f5fce8;
+            border-left: 5px solid #8fd14f; border-radius: 12px; font-size: 0.98rem;
+            min-height: 56px; display: flex; align-items: center; justify-content: center;
+            line-height: 1.6; color: #24406b;
         }
         .playground {
             position: relative; height: 155px; margin-top: 12px;
-            background: #fff8fa; border: 1px dashed #ffc2d1; border-radius: 16px; overflow: hidden;
+            background: #f8fdf0; border: 2px dashed #8fd14f; border-radius: 16px; overflow: hidden;
         }
         .playground-btn { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
         #yesBtn { left: 16%; z-index: 2; }
         #runawayBtn { left: 54%; transition: left 0.14s ease, top 0.14s ease; z-index: 3; }
         .letter-box {
-            display: none; margin-top: 14px; padding: 18px; background: #fffafc;
-            border: 1px dashed #ff8fab; border-radius: 16px; text-align: left;
-            white-space: pre-line; line-height: 1.8; color: #5a4046; font-size: 0.96rem;
+            display: none; margin-top: 14px; padding: 18px; background: #fffef2;
+            border: 2px dashed #8fd14f; border-radius: 16px; text-align: left;
+            white-space: pre-line; line-height: 1.8; color: #2c4669; font-size: 0.96rem;
         }
         .letter-box.open { display: block; }
         .timeline { text-align: left; margin-top: 12px; }
         .memory {
-            padding: 13px 15px; border-left: 3px solid #ffb3c6; margin-left: 6px;
-            margin-bottom: 12px; background: #fff9fb; border-radius: 0 12px 12px 0;
+            padding: 13px 15px; border-left: 4px solid #96d645; margin-left: 6px;
+            margin-bottom: 12px; background: #f7fdec; border-radius: 0 14px 14px 0;
         }
-        .memory-date { font-size: 0.8rem; color: #d64d75; font-weight: bold; }
-        .memory-title { font-size: 1.02rem; font-weight: bold; margin: 4px 0; }
-        .memory-desc { font-size: 0.9rem; color: #6b5358; line-height: 1.5; }
+        .memory-date { font-size: 0.8rem; color: #4c7c20; font-weight: bold; }
+        .memory-title { font-size: 1.02rem; font-weight: bold; margin: 4px 0; color: #2b508c; }
+        .memory-desc { font-size: 0.9rem; color: #4b6584; line-height: 1.5; }
         .form-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
         input, textarea {
-            font-family: inherit; border: 1px solid #f3c6d2; border-radius: 12px;
-            padding: 10px 12px; font-size: 1rem; background: #fffdfd; color: #4a353a; width: 100%;
+            font-family: inherit; border: 2px solid #8fd14f; border-radius: 14px;
+            padding: 10px 12px; font-size: 1rem; background: #ffffff; color: #24406b; width: 100%;
         }
+        input:focus, textarea:focus { outline: none; border-color: #2b508c; }
         textarea { min-height: 76px; resize: vertical; }
         .msg-meta-bar {
             display: flex; justify-content: space-between; align-items: center;
-            margin-top: 12px; font-size: 0.8rem; color: #8c6b73; gap: 8px;
+            margin-top: 12px; font-size: 0.8rem; color: #54728f; gap: 8px;
         }
         .msg-list { margin-top: 10px; text-align: left; }
-        .msg-item { background: #fff7fa; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; word-break: break-word; }
+        .msg-item {
+            background: #f5fce8; border: 1.5px solid #c6e99c;
+            border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; word-break: break-word;
+        }
         .msg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-        .msg-author { font-size: 0.85rem; font-weight: bold; color: #d64d75; }
-        .msg-time { font-size: 0.72rem; color: #a5848d; }
-        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; }
-        .heart-counter { margin-top: 12px; font-size: 0.9rem; color: #8c6b73; }
+        .msg-author { font-size: 0.85rem; font-weight: bold; color: #2b508c; }
+        .msg-time { font-size: 0.72rem; color: #6c8a5e; }
+        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; color: #24406b; }
+        .heart-counter { margin-top: 12px; font-size: 0.9rem; color: #4c7c20; font-weight: bold; }
         .err-banner {
             display: none; background: #ffe3e3; color: #9b1c1c; border: 1px solid #f8b4b4;
             border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; text-align: left;
         }
         .heart {
-            position: fixed; bottom: -20px; font-size: 20px; color: #ff758f;
+            position: fixed; bottom: -20px; font-size: 20px;
             pointer-events: none; animation: floatUp linear forwards; z-index: 10;
         }
         @keyframes floatUp {
             0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
+            100% { transform: translateY(-105vh) scale(1.35); opacity: 0; }
         }
         @media (max-width: 480px) {
             body { padding: 14px 10px 44px; }
-            .card { padding: 20px 14px; border-radius: 18px; }
+            .card { padding: 20px 14px; border-radius: 20px; }
             h1 { font-size: 1.45rem; }
             .time-num { font-size: 1.3rem; }
-            .btn { padding: 10px 18px; font-size: 0.92rem; }
+            .btn { padding: 9px 18px; font-size: 0.92rem; }
             .playground { height: 165px; }
             #yesBtn { left: 8%; }
             #runawayBtn { left: 48%; }
@@ -212,12 +237,42 @@
     </style>
 </head>
 <body>
+    <!-- SVG 模板：咕嘰叭吉 -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <g id="kuchipatchi-svg">
+                <!-- 左小手 -->
+                <ellipse cx="22" cy="60" rx="9" ry="6" transform="rotate(28 22 60)" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
+                <!-- 右小手 -->
+                <ellipse cx="98" cy="58" rx="9" ry="6" transform="rotate(-28 98 58)" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
+                <!-- 左小腳 -->
+                <ellipse cx="42" cy="100" rx="10" ry="7" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
+                <!-- 右小腳 -->
+                <ellipse cx="78" cy="100" rx="10" ry="7" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
+                <!-- 圓滾滾綠色身體 -->
+                <path d="M 32 42 C 32 16, 88 16, 88 42 C 96 62, 95 96, 60 98 C 25 96, 24 62, 32 42 Z"
+                      fill="#a5dc49" stroke="#2b508c" stroke-width="4.8" stroke-linejoin="round"/>
+                <!-- 招牌黃色腮紅 -->
+                <circle cx="38" cy="57" r="7" fill="#f7eb5e"/>
+                <circle cx="82" cy="57" r="7" fill="#f7eb5e"/>
+                <!-- 圓圓小眼睛 -->
+                <circle cx="43" cy="40" r="4" fill="#2b508c"/>
+                <circle cx="77" cy="40" r="4" fill="#2b508c"/>
+                <!-- 招牌厚嘴唇 -->
+                <rect x="44" y="45" width="32" height="19" rx="9" fill="#c2eb68" stroke="#2b508c" stroke-width="4.2"/>
+                <line x1="45" y1="54.5" x2="75" y2="54.5" stroke="#2b508c" stroke-width="3.6" stroke-linecap="round"/>
+            </g>
+        </defs>
+    </svg>
+
     <!-- 登入頁 -->
     <div class="lock-screen" id="lockScreen">
         <form class="lock-card" id="lockForm">
-            <div class="lock-icon">100</div>
+            <svg class="kuchi-mascot" viewBox="0 0 120 116" aria-label="咕嘰叭吉">
+                <use href="#kuchipatchi-svg"/>
+            </svg>
             <h2 class="lock-title">大寶 &amp; 小寶專屬入口</h2>
-            <p class="subtitle" style="margin-bottom: 10px;">輸入密碼後解鎖 100 天紀念網頁</p>
+            <p class="subtitle" style="margin-bottom: 10px;">輸入密碼叫醒咕嘰叭吉</p>
             <div class="lock-hint">密碼提示：8 位數字，在一起第一天</div>
             <input
                 type="password"
@@ -240,9 +295,12 @@
         <div class="err-banner" id="errBanner"></div>
 
         <div class="card">
+            <svg class="kuchi-mascot" viewBox="0 0 120 116" aria-label="咕嘰叭吉">
+                <use href="#kuchipatchi-svg"/>
+            </svg>
             <div>
                 <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
-                <span class="ver-tag">v1.6</span>
+                <span class="ver-tag">v1.7</span>
             </div>
             <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
@@ -325,7 +383,7 @@
             var FIREBASE_DB_URL = "https://test-e81ae-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
             var PASSCODE = "20260914";
-            var AUTH_KEY = "love_100_auth_v16";
+            var AUTH_KEY = "love_100_auth_v17";
 
             var lockScreen = document.getElementById("lockScreen");
             var lockForm = document.getElementById("lockForm");
@@ -420,7 +478,7 @@
                 ]
             };
 
-            var HEART_KEY = "love_100_hearts_v16";
+            var HEART_KEY = "love_100_hearts_v17";
 
             function storageGet(k) {
                 try { return window.localStorage.getItem(k); } catch (_) { return null; }
@@ -495,9 +553,9 @@
             function spawnHeart() {
                 var heart = document.createElement("div");
                 heart.className = "heart";
-                heart.textContent = ["♥", "♡", "❤"][Math.floor(Math.random() * 3)];
+                heart.textContent = ["💚", "💛", "🍀", "♥"][Math.floor(Math.random() * 4)];
                 heart.style.left = (Math.random() * 100) + "vw";
-                heart.style.fontSize = (16 + Math.random() * 18) + "px";
+                heart.style.fontSize = (18 + Math.random() * 16) + "px";
                 heart.style.animationDuration = (3 + Math.random() * 2.5) + "s";
                 document.body.appendChild(heart);
                 setTimeout(function () { if (heart.parentNode) heart.parentNode.removeChild(heart); }, 5500);
