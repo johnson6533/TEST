@@ -142,6 +142,7 @@
             touch-action: manipulation;
         }
         .btn:active { transform: scale(0.95); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-soft { background: #fff0f4; color: #c93b65; box-shadow: none; border: 1px solid #ffc2d1; }
         .note-box {
             margin-top: 14px; padding: 14px 16px; background: #fff7fa;
@@ -175,10 +176,16 @@
             padding: 10px 12px; font-size: 1rem; background: #fffdfd; color: #4a353a; width: 100%;
         }
         textarea { min-height: 76px; resize: vertical; }
-        .msg-list { margin-top: 16px; text-align: left; }
+        .msg-meta-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; font-size: 0.8rem; color: #8c6b73; gap: 8px;
+        }
+        .msg-list { margin-top: 10px; text-align: left; }
         .msg-item { background: #fff7fa; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; word-break: break-word; }
+        .msg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
         .msg-author { font-size: 0.85rem; font-weight: bold; color: #d64d75; }
-        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; }
+        .msg-time { font-size: 0.72rem; color: #a5848d; }
+        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; }
         .heart-counter { margin-top: 12px; font-size: 0.9rem; color: #8c6b73; }
         .err-banner {
             display: none; background: #ffe3e3; color: #9b1c1c; border: 1px solid #f8b4b4;
@@ -235,7 +242,7 @@
         <div class="card">
             <div>
                 <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
-                <span class="ver-tag">v1.5</span>
+                <span class="ver-tag">v1.6</span>
             </div>
             <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
@@ -294,9 +301,13 @@
                 </div>
                 <textarea id="textInput" placeholder="寫下想留給 100 天的話..." maxlength="300" required></textarea>
                 <div style="margin-top: 12px;">
-                    <button class="btn" type="submit">送出悄悄話</button>
+                    <button class="btn" type="submit" id="msgSubmitBtn">送出悄悄話</button>
                 </div>
             </form>
+            <div class="msg-meta-bar">
+                <span id="msgSyncStatus">尚未設定雲端同步網址</span>
+                <button type="button" class="btn btn-soft" id="msgRefreshBtn" style="padding: 5px 12px; font-size: 0.78rem;">重新整理</button>
+            </div>
             <div class="msg-list" id="msgList"></div>
         </div>
 
@@ -311,8 +322,10 @@
 
     <script>
         (function () {
+            var FIREBASE_DB_URL = "https://test-e81ae-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
             var PASSCODE = "20260914";
-            var AUTH_KEY = "love_100_auth_v15";
+            var AUTH_KEY = "love_100_auth_v16";
 
             var lockScreen = document.getElementById("lockScreen");
             var lockForm = document.getElementById("lockForm");
@@ -352,6 +365,7 @@
                     setAuthed(true);
                     unlockView();
                     burstHearts(14);
+                    fetchMessages();
                 } else {
                     lockErr.textContent = "密碼不對喔，再想一下在一起第一天～";
                     var card = lockForm;
@@ -402,13 +416,11 @@
                     "謝謝妳對我的家人也這麼暖，真的覺得自己很幸運遇見妳。"
                 ],
                 defaultMessages: [
-                    { author: "大寶", text: "100 天快樂，謝謝妳一直陪著我。" }
+                    { author: "大寶", text: "100 天快樂，謝謝妳一直陪著我。", ts: Date.now() }
                 ]
             };
 
-            var MSG_KEY = "love_100_messages_v15";
-            var HEART_KEY = "love_100_hearts_v15";
-            var memStore = { msgs: null };
+            var HEART_KEY = "love_100_hearts_v16";
 
             function storageGet(k) {
                 try { return window.localStorage.getItem(k); } catch (_) { return null; }
@@ -422,6 +434,16 @@
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;")
                     .replace(/"/g, "&quot;");
+            }
+            function formatTime(ts) {
+                if (!ts) return "";
+                var d = new Date(ts);
+                if (isNaN(d.getTime())) return "";
+                var mm = String(d.getMonth() + 1).padStart(2, "0");
+                var dd = String(d.getDate()).padStart(2, "0");
+                var hh = String(d.getHours()).padStart(2, "0");
+                var mi = String(d.getMinutes()).padStart(2, "0");
+                return mm + "/" + dd + " " + hh + ":" + mi;
             }
 
             document.getElementById("pageTitle").textContent = CONFIG.title;
@@ -544,39 +566,110 @@
             document.getElementById("noteBtn").addEventListener("click", function () { pickRandom(CONFIG.notes, "noteBox", "note"); });
             document.getElementById("dateBtn").addEventListener("click", function () { pickRandom(CONFIG.dateIdeas, "dateBox", "date"); });
 
-            function loadMessages() {
-                if (Array.isArray(memStore.msgs)) return memStore.msgs;
-                try {
-                    var raw = storageGet(MSG_KEY);
-                    var parsed = raw ? JSON.parse(raw) : CONFIG.defaultMessages;
-                    memStore.msgs = Array.isArray(parsed) ? parsed : CONFIG.defaultMessages.slice();
-                } catch (_) {
-                    memStore.msgs = CONFIG.defaultMessages.slice();
-                }
-                return memStore.msgs;
+            // ====== 雲端同步留言板（Firebase Realtime Database REST API） ======
+            var msgSyncStatus = document.getElementById("msgSyncStatus");
+            var msgSubmitBtn = document.getElementById("msgSubmitBtn");
+
+            function getMessagesEndpoint() {
+                var base = String(FIREBASE_DB_URL || "").trim();
+                if (!base) return "";
+                base = base.replace(/\/+$/, "");
+                if (/\/messages\.json$/i.test(base)) return base;
+                return base + "/messages.json";
             }
-            function renderMessages() {
-                var list = loadMessages().slice().reverse();
-                document.getElementById("msgList").innerHTML = list.map(function (m) {
+
+            function renderMessages(list) {
+                var items = (list && list.length) ? list.slice() : CONFIG.defaultMessages.slice();
+                items.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+                document.getElementById("msgList").innerHTML = items.map(function (m) {
                     return '<div class="msg-item">' +
-                        '<div class="msg-author">' + escapeHtml(m.author) + "</div>" +
-                        '<div class="msg-text">' + escapeHtml(m.text) + "</div>" +
+                        '<div class="msg-head">' +
+                            '<span class="msg-author">' + escapeHtml(m.author || "匿名") + "</span>" +
+                            '<span class="msg-time">' + escapeHtml(formatTime(m.ts)) + "</span>" +
+                        "</div>" +
+                        '<div class="msg-text">' + escapeHtml(m.text || "") + "</div>" +
                         "</div>";
                 }).join("");
             }
+
+            function fetchMessages() {
+                var endpoint = getMessagesEndpoint();
+                if (!endpoint) {
+                    msgSyncStatus.textContent = "尚未設定雲端同步網址";
+                    renderMessages(CONFIG.defaultMessages);
+                    return;
+                }
+                msgSyncStatus.textContent = "同步中...";
+                fetch(endpoint + "?t=" + Date.now(), { cache: "no-store" })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        var list = [];
+                        if (data && typeof data === "object") {
+                            Object.keys(data).forEach(function (k) {
+                                var item = data[k];
+                                if (item && item.text) list.push(item);
+                            });
+                        }
+                        renderMessages(list);
+                        msgSyncStatus.textContent = "已同步（" + list.length + " 則留言）";
+                    })
+                    .catch(function (err) {
+                        msgSyncStatus.textContent = "同步失敗：" + (err.message || "請檢查網址或規則");
+                    });
+            }
+
             document.getElementById("msgForm").addEventListener("submit", function (e) {
                 e.preventDefault();
                 var author = document.getElementById("authorInput").value.trim().slice(0, 20);
                 var text = document.getElementById("textInput").value.trim().slice(0, 300);
                 if (!author || !text) return;
-                var msgs = loadMessages();
-                msgs.push({ author: author, text: text });
-                storageSet(MSG_KEY, JSON.stringify(msgs));
-                renderMessages();
-                document.getElementById("textInput").value = "";
-                burstHearts(6);
+
+                var endpoint = getMessagesEndpoint();
+                if (!endpoint) {
+                    msgSyncStatus.textContent = "尚未設定 FIREBASE_DB_URL，無法送出同步留言";
+                    return;
+                }
+
+                msgSubmitBtn.disabled = true;
+                msgSubmitBtn.textContent = "送出中...";
+
+                var payload = { author: author, text: text, ts: Date.now() };
+                fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then(function () {
+                        document.getElementById("textInput").value = "";
+                        burstHearts(6);
+                        fetchMessages();
+                    })
+                    .catch(function (err) {
+                        msgSyncStatus.textContent = "送出失敗：" + (err.message || "請稍後再試");
+                    })
+                    .finally(function () {
+                        msgSubmitBtn.disabled = false;
+                        msgSubmitBtn.textContent = "送出悄悄話";
+                    });
             });
-            renderMessages();
+
+            document.getElementById("msgRefreshBtn").addEventListener("click", fetchMessages);
+
+            if (isAuthed()) {
+                fetchMessages();
+            }
+            setInterval(function () {
+                if (isAuthed() && getMessagesEndpoint()) {
+                    fetchMessages();
+                }
+            }, 15000);
         })();
     </script>
 </body>
