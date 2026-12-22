@@ -6,7 +6,10 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>大寶 &amp; 小寶 100 天快樂</title>
+    <title>TEST</title>
+    <meta name="description" content=" ">
+    <meta property="og:title" content="TEST">
+    <meta property="og:description" content=" ">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -232,7 +235,7 @@
         <div class="card">
             <div>
                 <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
-                <span class="ver-tag">v1.4</span>
+                <span class="ver-tag">v1.5</span>
             </div>
             <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
@@ -309,7 +312,7 @@
     <script>
         (function () {
             var PASSCODE = "20260914";
-            var AUTH_KEY = "love_100_auth_v14";
+            var AUTH_KEY = "love_100_auth_v15";
 
             var lockScreen = document.getElementById("lockScreen");
             var lockForm = document.getElementById("lockForm");
@@ -403,8 +406,8 @@
                 ]
             };
 
-            var MSG_KEY = "love_100_messages_v14";
-            var HEART_KEY = "love_100_hearts_v14";
+            var MSG_KEY = "love_100_messages_v15";
+            var HEART_KEY = "love_100_hearts_v15";
             var memStore = { msgs: null };
 
             function storageGet(k) {
@@ -421,7 +424,6 @@
                     .replace(/"/g, "&quot;");
             }
 
-            document.title = CONFIG.title;
             document.getElementById("pageTitle").textContent = CONFIG.title;
             document.getElementById("letterTitle").textContent = CONFIG.letterTitle;
             document.getElementById("letterBox").textContent = CONFIG.letterBody;
