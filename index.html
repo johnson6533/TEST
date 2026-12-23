@@ -6,77 +6,105 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>TEST</title>
-    <meta name="description" content=" ">
-    <meta property="og:title" content="TEST">
-    <meta property="og:description" content=" ">
+
+    <title>大寶 &amp; 小寶｜100 天紀念日</title>
+    <meta name="description" content="大寶 & 小寶的 100 天專屬紀念日小站，記錄我們的小時光與悄悄話。">
+    <meta property="og:title" content="大寶 &amp; 小寶｜100 天紀念日">
+    <meta property="og:description" content="輸入我們的小密碼，打開 100 天專屬紀念頁。">
+    <meta property="og:image" content="">
+
+    <meta name="theme-color" content="#c9f29b" id="themeColorMeta">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="100天快樂">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 116'%3E%3Cpath d='M32 42 C32 16,88 16,88 42 C96 62,95 96,60 98 C25 96,24 62,32 42 Z' fill='%23a5dc49' stroke='%232b508c' stroke-width='5'/%3E%3Ccircle cx='38' cy='57' r='7' fill='%23f7eb5e'/%3E%3Ccircle cx='82' cy='57' r='7' fill='%23f7eb5e'/%3E%3Ccircle cx='43' cy='40' r='4' fill='%232b508c'/%3E%3Ccircle cx='77' cy='40' r='4' fill='%232b508c'/%3E%3Crect x='44' y='45' width='32' height='19' rx='9' fill='%23c2eb68' stroke='%232b508c' stroke-width='4'/%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%A4%A7%E5%AF%B6%20%26%20%E5%B0%8F%E5%AF%B6%20100%E5%A4%A9%22%2C%22short_name%22%3A%22100%E5%A4%A9%E5%BF%AB%E6%A8%82%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23dcf8b6%22%2C%22theme_color%22%3A%22%23c9f29b%22%7D">
+
     <style>
+        :root {
+            --bg: linear-gradient(135deg, #dcf8b6 0%, #f4fce8 50%, #d2f3a8 100%);
+            --lock-bg: linear-gradient(135deg, #c9f29b 0%, #f3fbe6 55%, #b8e986 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --border: #2b508c;
+            --text: #24406b;
+            --subtext: #54728f;
+            --accent: #96d645;
+            --accent-border: #8fd14f;
+            --accent-dark: #4c7c20;
+            --box-bg: #f5fce8;
+            --box-bg-2: #eef9d8;
+            --btn-soft-bg: #fff9cc;
+            --letter-bg: #fffef2;
+            --letter-text: #2c4669;
+            --shadow: rgba(43, 80, 140, 0.12);
+        }
+
+        body.night {
+            --bg: linear-gradient(135deg, #161b24 0%, #1e2430 55%, #19202b 100%);
+            --lock-bg: linear-gradient(135deg, #141922 0%, #1d2432 55%, #161c27 100%);
+            --card-bg: rgba(33, 40, 54, 0.96);
+            --border: #8ab4f8;
+            --text: #eef2ff;
+            --subtext: #b7c4dc;
+            --accent: #82b34f;
+            --accent-border: #6f9e42;
+            --accent-dark: #b9e28a;
+            --box-bg: #293244;
+            --box-bg-2: #2c384b;
+            --btn-soft-bg: #3b3726;
+            --letter-bg: #2b2922;
+            --letter-text: #f3e9c6;
+            --shadow: rgba(0, 0, 0, 0.35);
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, sans-serif;
-            background: linear-gradient(135deg, #dcf8b6 0%, #f4fce8 50%, #d2f3a8 100%);
-            color: #24406b;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
             padding: 20px 14px 56px;
             -webkit-tap-highlight-color: transparent;
+            transition: background 0.35s ease, color 0.35s ease;
         }
-        /* 登入鎖定畫面 */
+
+        .theme-toggle {
+            position: fixed; top: 12px; right: 12px; z-index: 1001;
+            background: var(--card-bg); color: var(--text);
+            border: 2px solid var(--border); border-radius: 999px;
+            padding: 6px 12px; font-size: 0.82rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 3px 0 var(--shadow);
+        }
+        .theme-toggle:active { transform: translateY(2px); }
+
         .lock-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #c9f29b 0%, #f3fbe6 55%, #b8e986 100%);
+            position: fixed; inset: 0; z-index: 999;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; background: var(--lock-bg);
         }
         .lock-card {
-            width: 100%;
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.96);
-            border: 3px solid #2b508c;
-            border-radius: 26px;
-            padding: 24px 22px 28px;
-            text-align: center;
-            box-shadow: 0 14px 0 rgba(43, 80, 140, 0.14);
+            width: 100%; max-width: 400px; background: var(--card-bg);
+            border: 3px solid var(--border); border-radius: 26px;
+            padding: 24px 22px 28px; text-align: center;
+            box-shadow: 0 14px 0 var(--shadow);
         }
         .kuchi-mascot {
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 6px;
-            display: block;
+            width: 96px; height: 96px; margin: 0 auto 6px; display: block;
             animation: kuchiBounce 2.2s ease-in-out infinite;
         }
         @keyframes kuchiBounce {
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(-2deg); }
         }
-        .lock-title { color: #2b508c; font-size: 1.38rem; margin-bottom: 6px; }
+        .lock-title { color: var(--border); font-size: 1.38rem; margin-bottom: 6px; }
         .lock-hint {
-            background: #f5fce8;
-            border: 2px dashed #7cc13a;
-            color: #3f6f1a;
-            border-radius: 14px;
-            padding: 10px 12px;
-            font-size: 0.9rem;
-            margin: 12px 0 16px;
+            background: var(--box-bg); border: 2px dashed var(--accent-border);
+            color: var(--accent-dark); border-radius: 14px; padding: 10px 12px;
+            font-size: 0.9rem; margin: 12px 0 16px;
         }
-        .lock-input {
-            text-align: center;
-            letter-spacing: 0.28em;
-            font-size: 1.25rem;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-        .lock-err {
-            color: #c93b3b;
-            font-size: 0.88rem;
-            min-height: 22px;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
+        .lock-input { text-align: center; letter-spacing: 0.28em; font-size: 1.25rem; font-weight: bold; margin-bottom: 12px; }
+        .lock-err { color: #e05252; font-size: 0.88rem; min-height: 22px; margin-bottom: 8px; font-weight: bold; }
         .shake { animation: shakeX 0.32s ease; }
         @keyframes shakeX {
             0%, 100% { transform: translateX(0); }
@@ -84,146 +112,149 @@
             75% { transform: translateX(8px); }
         }
 
-        .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+        .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; padding-top: 22px; }
         .container.locked { display: none; }
         .card {
-            background: rgba(255, 255, 255, 0.96);
-            border: 2.5px solid #2b508c;
-            border-radius: 24px;
-            padding: 22px 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 0 rgba(43, 80, 140, 0.1);
-            text-align: center;
+            background: var(--card-bg); border: 2.5px solid var(--border);
+            border-radius: 24px; padding: 22px 18px; margin-bottom: 18px;
+            box-shadow: 0 8px 0 var(--shadow); text-align: center;
         }
         .badge {
-            display: inline-block;
-            background: #fff3b0;
-            color: #2b508c;
-            border: 1.5px solid #2b508c;
-            font-weight: bold;
-            font-size: 0.82rem;
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 10px;
+            display: inline-block; background: #fff3b0; color: #2b508c;
+            border: 1.5px solid #2b508c; font-weight: bold; font-size: 0.82rem;
+            padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
         }
         .ver-tag {
-            display: inline-block;
-            margin-left: 6px;
-            background: #eef9db;
-            color: #4c7c20;
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 999px;
-            border: 1.5px solid #8fd14f;
+            display: inline-block; margin-left: 6px; background: var(--box-bg-2);
+            color: var(--accent-dark); font-size: 0.75rem; font-weight: bold;
+            padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--accent-border);
         }
-        h1 { font-size: 1.62rem; color: #2b508c; margin-bottom: 6px; line-height: 1.3; }
-        h2 { color: #2b508c; margin-bottom: 12px; font-size: 1.18rem; }
-        .subtitle { color: #54728f; font-size: 0.92rem; margin-bottom: 16px; }
+        h1 { font-size: 1.62rem; color: var(--border); margin-bottom: 6px; line-height: 1.3; }
+        h2 { color: var(--border); margin-bottom: 12px; font-size: 1.18rem; }
+        .subtitle { color: var(--subtext); font-size: 0.92rem; margin-bottom: 16px; }
         .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-        .time-box {
-            background: #eef9d8;
-            border: 2px solid #8fd14f;
-            border-radius: 16px;
-            padding: 12px 4px;
-        }
-        .time-num { font-size: 1.55rem; font-weight: bold; color: #2b508c; }
-        .time-label { font-size: 0.78rem; color: #4c7c20; margin-top: 4px; font-weight: bold; }
+        .time-box { background: var(--box-bg-2); border: 2px solid var(--accent-border); border-radius: 16px; padding: 12px 4px; }
+        .time-num { font-size: 1.55rem; font-weight: bold; color: var(--border); }
+        .time-label { font-size: 0.78rem; color: var(--accent-dark); margin-top: 4px; font-weight: bold; }
         .progress-wrap { margin-top: 18px; text-align: left; }
         .progress-meta {
             display: flex; justify-content: space-between; font-size: 0.82rem;
-            color: #4c7c20; margin-bottom: 6px; gap: 8px; font-weight: bold;
+            color: var(--accent-dark); margin-bottom: 6px; gap: 8px; font-weight: bold;
         }
-        .progress-bar {
-            width: 100%; height: 13px; background: #e8f5d3;
-            border: 2px solid #2b508c; border-radius: 999px; overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, #a7e05b, #f7e65e);
-            transition: width 0.5s ease;
-        }
+        .progress-bar { width: 100%; height: 13px; background: var(--box-bg); border: 2px solid var(--border); border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a7e05b, #f7e65e); transition: width 0.5s ease; }
+
         .btn {
-            background: #96d645;
-            color: #1f3b66;
-            border: 2.5px solid #2b508c;
-            border-radius: 999px;
-            padding: 10px 22px;
-            font-size: 0.96rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-            box-shadow: 0 4px 0 #2b508c;
-            touch-action: manipulation;
+            background: var(--accent); color: #1f3b66;
+            border: 2.5px solid var(--border); border-radius: 999px;
+            padding: 10px 22px; font-size: 0.96rem; font-weight: bold;
+            cursor: pointer; transition: transform 0.12s ease;
+            box-shadow: 0 4px 0 var(--border); touch-action: manipulation;
         }
-        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b508c; }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--border); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-soft {
-            background: #fff9cc;
-            color: #2b508c;
-            border: 2px solid #2b508c;
-            box-shadow: 0 3px 0 rgba(43, 80, 140, 0.25);
-        }
+        .btn-soft { background: var(--btn-soft-bg); color: var(--text); border: 2px solid var(--border); box-shadow: 0 3px 0 var(--shadow); }
+        .btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+
         .note-box {
-            margin-top: 14px; padding: 14px 16px; background: #f5fce8;
-            border-left: 5px solid #8fd14f; border-radius: 12px; font-size: 0.98rem;
+            margin-top: 14px; padding: 14px 16px; background: var(--box-bg);
+            border-left: 5px solid var(--accent-border); border-radius: 12px; font-size: 0.98rem;
             min-height: 56px; display: flex; align-items: center; justify-content: center;
-            line-height: 1.6; color: #24406b;
+            line-height: 1.6; color: var(--text);
         }
         .playground {
             position: relative; height: 155px; margin-top: 12px;
-            background: #f8fdf0; border: 2px dashed #8fd14f; border-radius: 16px; overflow: hidden;
+            background: var(--box-bg); border: 2px dashed var(--accent-border); border-radius: 16px; overflow: hidden;
         }
         .playground-btn { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
         #yesBtn { left: 16%; z-index: 2; }
         #runawayBtn { left: 54%; transition: left 0.14s ease, top 0.14s ease; z-index: 3; }
+
         .letter-box {
-            display: none; margin-top: 14px; padding: 18px; background: #fffef2;
-            border: 2px dashed #8fd14f; border-radius: 16px; text-align: left;
-            white-space: pre-line; line-height: 1.8; color: #2c4669; font-size: 0.96rem;
+            max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; padding: 0 18px;
+            background: var(--letter-bg); border: 2px dashed transparent; border-radius: 16px;
+            text-align: left; white-space: pre-line; line-height: 1.8; color: var(--letter-text);
+            font-size: 0.96rem; transform: translateY(-6px);
+            transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease, margin-top 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
         }
-        .letter-box.open { display: block; }
+        .letter-box.open { max-height: 600px; opacity: 1; transform: translateY(0); margin-top: 14px; padding: 18px; border-color: var(--accent-border); }
+
+        /* 雙人心情狀態條 */
+        .mood-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; text-align: left; }
+        .mood-card { background: var(--box-bg); border: 2px solid var(--accent-border); border-radius: 14px; padding: 10px 12px; }
+        .mood-who { font-size: 0.82rem; font-weight: bold; color: var(--border); display: flex; justify-content: space-between; }
+        .mood-main { font-size: 1rem; font-weight: bold; margin: 4px 0 2px; }
+        .mood-note { font-size: 0.82rem; color: var(--subtext); min-height: 18px; word-break: break-word; }
+        .role-switch { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+        .role-pill {
+            padding: 5px 14px; border-radius: 999px; border: 2px solid var(--border);
+            background: var(--card-bg); color: var(--text); font-weight: bold; font-size: 0.85rem; cursor: pointer;
+        }
+        .role-pill.active { background: var(--accent); color: #1f3b66; }
+        .mood-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+        .mood-chip {
+            padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--accent-border);
+            background: var(--box-bg-2); color: var(--text); font-size: 0.84rem; font-weight: bold; cursor: pointer;
+        }
+        .mood-chip:active { transform: scale(0.96); }
+
+        /* 圈圈叉叉小遊戲 */
+        .ttt-board {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+            max-width: 264px; margin: 12px auto;
+        }
+        .ttt-cell {
+            aspect-ratio: 1 / 1; background: var(--box-bg); border: 2.5px solid var(--border);
+            border-radius: 14px; font-size: 2rem; font-weight: bold; color: var(--border);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .ttt-cell:disabled { cursor: default; opacity: 0.9; }
+        .ttt-status { font-size: 0.92rem; font-weight: bold; color: var(--accent-dark); margin: 6px 0 10px; }
+
         .timeline { text-align: left; margin-top: 12px; }
-        .memory {
-            padding: 13px 15px; border-left: 4px solid #96d645; margin-left: 6px;
-            margin-bottom: 12px; background: #f7fdec; border-radius: 0 14px 14px 0;
-        }
-        .memory-date { font-size: 0.8rem; color: #4c7c20; font-weight: bold; }
-        .memory-title { font-size: 1.02rem; font-weight: bold; margin: 4px 0; color: #2b508c; }
-        .memory-desc { font-size: 0.9rem; color: #4b6584; line-height: 1.5; }
+        .memory { padding: 13px 15px; border-left: 4px solid var(--accent); margin-left: 6px; margin-bottom: 12px; background: var(--box-bg); border-radius: 0 14px 14px 0; }
+        .memory-date { font-size: 0.8rem; color: var(--accent-dark); font-weight: bold; }
+        .memory-title { font-size: 1.02rem; font-weight: bold; margin: 4px 0; color: var(--border); }
+        .memory-desc { font-size: 0.9rem; color: var(--subtext); line-height: 1.5; }
+
         .form-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
         input, textarea {
-            font-family: inherit; border: 2px solid #8fd14f; border-radius: 14px;
-            padding: 10px 12px; font-size: 1rem; background: #ffffff; color: #24406b; width: 100%;
+            font-family: inherit; border: 2px solid var(--accent-border); border-radius: 14px;
+            padding: 10px 12px; font-size: 1rem; background: var(--card-bg); color: var(--text); width: 100%;
         }
-        input:focus, textarea:focus { outline: none; border-color: #2b508c; }
+        input:focus, textarea:focus { outline: none; border-color: var(--border); }
         textarea { min-height: 76px; resize: vertical; }
-        .msg-meta-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 12px; font-size: 0.8rem; color: #54728f; gap: 8px;
-        }
+        .msg-meta-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.8rem; color: var(--subtext); gap: 8px; }
         .msg-list { margin-top: 10px; text-align: left; }
         .msg-item {
-            background: #f5fce8; border: 1.5px solid #c6e99c;
+            background: var(--box-bg); border: 1.5px solid var(--accent-border);
             border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; word-break: break-word;
+            animation: msgFadeIn 0.25s ease;
         }
+        @keyframes msgFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
         .msg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-        .msg-author { font-size: 0.85rem; font-weight: bold; color: #2b508c; }
-        .msg-time { font-size: 0.72rem; color: #6c8a5e; }
-        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; color: #24406b; }
-        .heart-counter { margin-top: 12px; font-size: 0.9rem; color: #4c7c20; font-weight: bold; }
+        .msg-author { font-size: 0.85rem; font-weight: bold; color: var(--border); }
+        .msg-time { font-size: 0.72rem; color: var(--subtext); }
+        .msg-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; color: var(--text); }
+        .msg-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+        .action-pill {
+            background: var(--card-bg); color: var(--text); border: 1.5px solid var(--accent-border);
+            border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; font-weight: bold; cursor: pointer;
+        }
+        .replies-wrap { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--accent-border); }
+        .reply-item { font-size: 0.84rem; margin-top: 5px; line-height: 1.4; }
+        .reply-author { font-weight: bold; color: var(--border); }
+        .reply-form { display: flex; gap: 6px; margin-top: 8px; }
+        .reply-form input { padding: 6px 10px; font-size: 0.86rem; }
+
+        .heart-counter { margin-top: 12px; font-size: 0.9rem; color: var(--accent-dark); font-weight: bold; }
         .err-banner {
             display: none; background: #ffe3e3; color: #9b1c1c; border: 1px solid #f8b4b4;
             border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; text-align: left;
         }
-        .heart {
-            position: fixed; bottom: -20px; font-size: 20px;
-            pointer-events: none; animation: floatUp linear forwards; z-index: 10;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-105vh) scale(1.35); opacity: 0; }
-        }
+        .heart { position: fixed; bottom: -20px; font-size: 20px; pointer-events: none; animation: floatUp linear forwards; z-index: 10; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-105vh) scale(1.35); opacity: 0; } }
+
         @media (max-width: 480px) {
             body { padding: 14px 10px 44px; }
             .card { padding: 20px 14px; border-radius: 20px; }
@@ -233,39 +264,32 @@
             .playground { height: 165px; }
             #yesBtn { left: 8%; }
             #runawayBtn { left: 48%; }
+            .mood-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- SVG 模板：咕嘰叭吉 -->
+    <button type="button" class="theme-toggle" id="themeToggle">夜燈模式</button>
+
     <svg width="0" height="0" style="position:absolute;">
         <defs>
             <g id="kuchipatchi-svg">
-                <!-- 左小手 -->
                 <ellipse cx="22" cy="60" rx="9" ry="6" transform="rotate(28 22 60)" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
-                <!-- 右小手 -->
                 <ellipse cx="98" cy="58" rx="9" ry="6" transform="rotate(-28 98 58)" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
-                <!-- 左小腳 -->
                 <ellipse cx="42" cy="100" rx="10" ry="7" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
-                <!-- 右小腳 -->
                 <ellipse cx="78" cy="100" rx="10" ry="7" fill="#a5dc49" stroke="#2b508c" stroke-width="4.5"/>
-                <!-- 圓滾滾綠色身體 -->
                 <path d="M 32 42 C 32 16, 88 16, 88 42 C 96 62, 95 96, 60 98 C 25 96, 24 62, 32 42 Z"
                       fill="#a5dc49" stroke="#2b508c" stroke-width="4.8" stroke-linejoin="round"/>
-                <!-- 招牌黃色腮紅 -->
                 <circle cx="38" cy="57" r="7" fill="#f7eb5e"/>
                 <circle cx="82" cy="57" r="7" fill="#f7eb5e"/>
-                <!-- 圓圓小眼睛 -->
                 <circle cx="43" cy="40" r="4" fill="#2b508c"/>
                 <circle cx="77" cy="40" r="4" fill="#2b508c"/>
-                <!-- 招牌厚嘴唇 -->
                 <rect x="44" y="45" width="32" height="19" rx="9" fill="#c2eb68" stroke="#2b508c" stroke-width="4.2"/>
                 <line x1="45" y1="54.5" x2="75" y2="54.5" stroke="#2b508c" stroke-width="3.6" stroke-linecap="round"/>
             </g>
         </defs>
     </svg>
 
-    <!-- 登入頁 -->
     <div class="lock-screen" id="lockScreen">
         <form class="lock-card" id="lockForm">
             <svg class="kuchi-mascot" viewBox="0 0 120 116" aria-label="咕嘰叭吉">
@@ -274,23 +298,12 @@
             <h2 class="lock-title">大寶 &amp; 小寶專屬入口</h2>
             <p class="subtitle" style="margin-bottom: 10px;">輸入密碼叫醒咕嘰叭吉</p>
             <div class="lock-hint">密碼提示：8 位數字，在一起第一天</div>
-            <input
-                type="password"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="8"
-                class="lock-input"
-                id="passInput"
-                placeholder="YYYYMMDD"
-                autocomplete="off"
-                required
-            >
+            <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" class="lock-input" id="passInput" placeholder="YYYYMMDD" autocomplete="off" required>
             <div class="lock-err" id="lockErr"></div>
             <button type="submit" class="btn" style="width: 100%;">解鎖紀念日</button>
         </form>
     </div>
 
-    <!-- 主內容 -->
     <div class="container locked" id="mainContainer">
         <div class="err-banner" id="errBanner"></div>
 
@@ -300,7 +313,7 @@
             </svg>
             <div>
                 <span class="badge" id="milestoneBadge">100 天紀念日快樂</span>
-                <span class="ver-tag">v1.7</span>
+                <span class="ver-tag">v2.0</span>
             </div>
             <h1 id="pageTitle">大寶 &amp; 小寶 100 天快樂</h1>
             <p class="subtitle">從遇見妳的那天起，每一秒都算數</p>
@@ -316,6 +329,35 @@
                     <span id="progressText">往 200 天前進中</span>
                 </div>
                 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+        </div>
+
+        <!-- 雙人心情狀態條 -->
+        <div class="card">
+            <h2>雙人心情狀態條</h2>
+            <div class="mood-grid">
+                <div class="mood-card">
+                    <div class="mood-who"><span>大寶</span><span id="moodTimeBig"></span></div>
+                    <div class="mood-main" id="moodBig">還沒更新</div>
+                    <div class="mood-note" id="moodNoteBig"></div>
+                </div>
+                <div class="mood-card">
+                    <div class="mood-who"><span>小寶</span><span id="moodTimeSmall"></span></div>
+                    <div class="mood-main" id="moodSmall">還沒更新</div>
+                    <div class="mood-note" id="moodNoteSmall"></div>
+                </div>
+            </div>
+            <div class="role-switch">
+                <button type="button" class="role-pill active" id="roleBigBtn">我是大寶</button>
+                <button type="button" class="role-pill" id="roleSmallBtn">我是小寶</button>
+            </div>
+            <input type="text" id="moodNoteInput" placeholder="附一句現在想說的話（選填）" maxlength="40" style="margin-bottom: 10px;">
+            <div class="mood-btns" id="moodBtns">
+                <button type="button" class="mood-chip" data-mood="想你了 💗">想你了 💗</button>
+                <button type="button" class="mood-chip" data-mood="心情超好 😊">心情超好 😊</button>
+                <button type="button" class="mood-chip" data-mood="有點累 😴">有點累 😴</button>
+                <button type="button" class="mood-chip" data-mood="餓了想吃 🍜">餓了想吃 🍜</button>
+                <button type="button" class="mood-chip" data-mood="在路上了 🛵">在路上了 🛵</button>
             </div>
         </div>
 
@@ -346,6 +388,18 @@
             <div class="note-box" id="dateBox">還沒抽任務，點一下決定今晚行程</div>
         </div>
 
+        <!-- 雙人圈圈叉叉小遊戲 -->
+        <div class="card">
+            <h2>雙人圈圈叉叉（即時連線）</h2>
+            <div class="role-switch">
+                <button type="button" class="role-pill active" id="tttPlayO">我執 O（大寶）</button>
+                <button type="button" class="role-pill" id="tttPlayX">我執 X（小寶）</button>
+            </div>
+            <div class="ttt-status" id="tttStatus">輪到 O（大寶）下棋</div>
+            <div class="ttt-board" id="tttBoard"></div>
+            <button type="button" class="btn btn-soft btn-sm" id="tttResetBtn">重新開局</button>
+        </div>
+
         <div class="card">
             <h2>我們的小時光軸</h2>
             <div class="timeline" id="timeline"></div>
@@ -363,8 +417,8 @@
                 </div>
             </form>
             <div class="msg-meta-bar">
-                <span id="msgSyncStatus">尚未設定雲端同步網址</span>
-                <button type="button" class="btn btn-soft" id="msgRefreshBtn" style="padding: 5px 12px; font-size: 0.78rem;">重新整理</button>
+                <span id="msgSyncStatus">尚未連線</span>
+                <button type="button" class="btn btn-soft btn-sm" id="msgRefreshBtn">重新整理</button>
             </div>
             <div class="msg-list" id="msgList"></div>
         </div>
@@ -381,70 +435,87 @@
     <script>
         (function () {
             var FIREBASE_DB_URL = "https://test-e81ae-default-rtdb.asia-southeast1.firebasedatabase.app/";
-
+            // 貼上 Google Apps Script 部署後的 Web App 網址，就會在送出悄悄話時自動寄 Email 通知
+            var EMAIL_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbyERe-gLPSH90hHQoYKZnDNVQRZVXk71AsWh0F4abzMclPRk2684hXdG1R2PXaPL1mo/exec";
+            
             var PASSCODE = "20260914";
-            var AUTH_KEY = "love_100_auth_v17";
+            var AUTH_KEY = "love_100_auth_v20";
+            var THEME_KEY = "love_100_theme_v20";
+            var HEART_KEY = "love_100_hearts_v20";
 
             var lockScreen = document.getElementById("lockScreen");
             var lockForm = document.getElementById("lockForm");
             var passInput = document.getElementById("passInput");
             var lockErr = document.getElementById("lockErr");
             var mainContainer = document.getElementById("mainContainer");
+            var themeToggle = document.getElementById("themeToggle");
+            var themeColorMeta = document.getElementById("themeColorMeta");
 
-            function isAuthed() {
-                try { return window.sessionStorage.getItem(AUTH_KEY) === "1"; } catch (_) { return false; }
+            function dbBase() { return String(FIREBASE_DB_URL || "").trim().replace(/\/+$/, ""); }
+            function storageGet(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
+            function storageSet(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
+
+            function applyTheme(mode) {
+                var isNight = mode === "night";
+                document.body.classList.toggle("night", isNight);
+                themeToggle.textContent = isNight ? "日間模式" : "夜燈模式";
+                if (themeColorMeta) themeColorMeta.setAttribute("content", isNight ? "#161b24" : "#c9f29b");
             }
+            applyTheme(storageGet(THEME_KEY) || "day");
+            themeToggle.addEventListener("click", function () {
+                var next = document.body.classList.contains("night") ? "day" : "night";
+                applyTheme(next);
+                storageSet(THEME_KEY, next);
+            });
+
+            function isAuthed() { try { return window.sessionStorage.getItem(AUTH_KEY) === "1"; } catch (_) { return false; } }
             function setAuthed(v) {
                 try {
                     if (v) window.sessionStorage.setItem(AUTH_KEY, "1");
                     else window.sessionStorage.removeItem(AUTH_KEY);
                 } catch (_) {}
             }
-            function unlockView() {
-                lockScreen.style.display = "none";
-                mainContainer.classList.remove("locked");
+
+            var streams = [];
+            function stopAllStreams() {
+                streams.forEach(function (s) { try { s.close(); } catch (_) {} });
+                streams = [];
             }
+
+            function unlockView() { lockScreen.style.display = "none"; mainContainer.classList.remove("locked"); }
             function lockView() {
                 setAuthed(false);
+                stopAllStreams();
                 mainContainer.classList.add("locked");
                 lockScreen.style.display = "flex";
                 passInput.value = "";
                 lockErr.textContent = "";
             }
 
-            if (isAuthed()) {
-                unlockView();
-            }
-
             lockForm.addEventListener("submit", function (e) {
                 e.preventDefault();
-                var val = passInput.value.trim();
-                if (val === PASSCODE) {
+                if (passInput.value.trim() === PASSCODE) {
                     setAuthed(true);
                     unlockView();
                     burstHearts(14);
-                    fetchMessages();
+                    startAllRealtime();
                 } else {
                     lockErr.textContent = "密碼不對喔，再想一下在一起第一天～";
-                    var card = lockForm;
-                    card.classList.remove("shake");
-                    void card.offsetWidth;
-                    card.classList.add("shake");
+                    lockForm.classList.remove("shake");
+                    void lockForm.offsetWidth;
+                    lockForm.classList.add("shake");
                     passInput.select();
                 }
             });
 
             window.addEventListener("error", function (e) {
                 var b = document.getElementById("errBanner");
-                if (b) {
-                    b.style.display = "block";
-                    b.textContent = "腳本錯誤：" + (e.message || "未知錯誤");
-                }
+                if (b) { b.style.display = "block"; b.textContent = "腳本錯誤：" + (e.message || "未知錯誤"); }
             });
 
             var CONFIG = {
                 title: "大寶 & 小寶 100 天快樂",
-                startDate: "2026-09-13T00:00:00",
+                startDate: "2026-09-14T00:00:00",
                 milestoneTarget: 100,
                 nextTarget: 200,
                 letterTitle: "給小寶的一封 100 天小信",
@@ -473,35 +544,18 @@
                     "不管今天多忙，想到回家可以跟妳聊天就覺得超幸福。",
                     "謝謝妳對我的家人也這麼暖，真的覺得自己很幸運遇見妳。"
                 ],
-                defaultMessages: [
-                    { author: "大寶", text: "100 天快樂，謝謝妳一直陪著我。", ts: Date.now() }
-                ]
+                defaultMessages: []
             };
 
-            var HEART_KEY = "love_100_hearts_v17";
-
-            function storageGet(k) {
-                try { return window.localStorage.getItem(k); } catch (_) { return null; }
-            }
-            function storageSet(k, v) {
-                try { window.localStorage.setItem(k, v); } catch (_) {}
-            }
             function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;");
+                return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
             }
             function formatTime(ts) {
                 if (!ts) return "";
                 var d = new Date(ts);
                 if (isNaN(d.getTime())) return "";
-                var mm = String(d.getMonth() + 1).padStart(2, "0");
-                var dd = String(d.getDate()).padStart(2, "0");
-                var hh = String(d.getHours()).padStart(2, "0");
-                var mi = String(d.getMinutes()).padStart(2, "0");
-                return mm + "/" + dd + " " + hh + ":" + mi;
+                return String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") +
+                    " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
             }
 
             document.getElementById("pageTitle").textContent = CONFIG.title;
@@ -513,11 +567,9 @@
             document.getElementById("heartCount").textContent = String(heartCount);
 
             document.getElementById("timeline").innerHTML = CONFIG.memories.map(function (m) {
-                return '<div class="memory">' +
-                    '<div class="memory-date">' + escapeHtml(m.date) + "</div>" +
-                    '<div class="memory-title">' + escapeHtml(m.title) + "</div>" +
-                    '<div class="memory-desc">' + escapeHtml(m.desc) + "</div>" +
-                    "</div>";
+                return '<div class="memory"><div class="memory-date">' + escapeHtml(m.date) + '</div>' +
+                    '<div class="memory-title">' + escapeHtml(m.title) + '</div>' +
+                    '<div class="memory-desc">' + escapeHtml(m.desc) + '</div></div>';
             }).join("");
 
             var startMs = new Date(CONFIG.startDate).getTime();
@@ -528,7 +580,6 @@
                 document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24));
                 document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60));
                 document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60));
-
                 var badge = document.getElementById("milestoneBadge");
                 var status = document.getElementById("milestoneStatus");
                 if (days === CONFIG.milestoneTarget) {
@@ -541,11 +592,9 @@
                     badge.textContent = "距離 100 天還有 " + (CONFIG.milestoneTarget - days) + " 天";
                     status.textContent = "已走過 " + days + " 天";
                 }
-
                 var pct = Math.min(100, Math.max(0, (days / CONFIG.nextTarget) * 100));
                 document.getElementById("progressFill").style.width = pct + "%";
-                document.getElementById("progressText").textContent =
-                    "往 " + CONFIG.nextTarget + " 天前進（" + days + "/" + CONFIG.nextTarget + " 天）";
+                document.getElementById("progressText").textContent = "往 " + CONFIG.nextTarget + " 天前進（" + days + "/" + CONFIG.nextTarget + " 天）";
             }
             updateTimer();
             setInterval(updateTimer, 1000);
@@ -574,12 +623,8 @@
             var playground = document.getElementById("playground");
             var runawayBtn = document.getElementById("runawayBtn");
             var prankMsg = document.getElementById("prankMsg");
-            var runawayTexts = [
-                "AA 制（點這裡）", "今天不算喔～", "100 天免死金牌啟動",
-                "先追到再說", "按左邊比較快啦", "好啦下次再 AA"
-            ];
+            var runawayTexts = ["AA 制（點這裡）", "今天不算喔～", "100 天免死金牌啟動", "先追到再說", "按左邊比較快啦", "好啦下次再 AA"];
             var dodgeCount = 0;
-
             function moveRunawayButton() {
                 dodgeCount += 1;
                 var pad = 10;
@@ -589,16 +634,11 @@
                 runawayBtn.style.left = Math.floor(pad + Math.random() * (maxX - pad)) + "px";
                 runawayBtn.style.top = Math.floor(pad + Math.random() * (maxY - pad)) + "px";
                 runawayBtn.textContent = runawayTexts[Math.min(dodgeCount, runawayTexts.length - 1)];
-                prankMsg.textContent = dodgeCount >= 5
-                    ? "這按鈕滑得跟什麼一樣，算了今晚我請客！"
-                    : "閃避成功第 " + dodgeCount + " 次！再試試看？";
+                prankMsg.textContent = dodgeCount >= 5 ? "這按鈕滑得跟什麼一樣，算了今晚我請客！" : "閃避成功第 " + dodgeCount + " 次！再試試看？";
             }
             runawayBtn.addEventListener("mouseenter", moveRunawayButton);
-            runawayBtn.addEventListener("pointerdown", function (e) {
-                if (e.pointerType !== "mouse") moveRunawayButton();
-            });
+            runawayBtn.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") moveRunawayButton(); });
             runawayBtn.addEventListener("click", moveRunawayButton);
-
             document.getElementById("yesBtn").addEventListener("click", function () {
                 prankMsg.textContent = "成交！今晚這頓算我的，祝我們 100 天快樂";
                 burstHearts(20);
@@ -624,93 +664,240 @@
             document.getElementById("noteBtn").addEventListener("click", function () { pickRandom(CONFIG.notes, "noteBox", "note"); });
             document.getElementById("dateBtn").addEventListener("click", function () { pickRandom(CONFIG.dateIdeas, "dateBox", "date"); });
 
-            // ====== 雲端同步留言板（Firebase Realtime Database REST API） ======
-            var msgSyncStatus = document.getElementById("msgSyncStatus");
-            var msgSubmitBtn = document.getElementById("msgSubmitBtn");
+            // ====== 1. 雙人心情狀態條 (/moods) ======
+            var currentMoodRole = "big";
+            var roleBigBtn = document.getElementById("roleBigBtn");
+            var roleSmallBtn = document.getElementById("roleSmallBtn");
+            roleBigBtn.addEventListener("click", function () {
+                currentMoodRole = "big";
+                roleBigBtn.classList.add("active");
+                roleSmallBtn.classList.remove("active");
+            });
+            roleSmallBtn.addEventListener("click", function () {
+                currentMoodRole = "small";
+                roleSmallBtn.classList.add("active");
+                roleBigBtn.classList.remove("active");
+            });
 
-            function getMessagesEndpoint() {
-                var base = String(FIREBASE_DB_URL || "").trim();
-                if (!base) return "";
-                base = base.replace(/\/+$/, "");
-                if (/\/messages\.json$/i.test(base)) return base;
-                return base + "/messages.json";
+            function renderMoods(data) {
+                var d = data || {};
+                var big = d.big || {};
+                var small = d.small || {};
+                document.getElementById("moodBig").textContent = big.mood || "還沒更新";
+                document.getElementById("moodNoteBig").textContent = big.note || "";
+                document.getElementById("moodTimeBig").textContent = big.ts ? formatTime(big.ts) : "";
+                document.getElementById("moodSmall").textContent = small.mood || "還沒更新";
+                document.getElementById("moodNoteSmall").textContent = small.note || "";
+                document.getElementById("moodTimeSmall").textContent = small.ts ? formatTime(small.ts) : "";
             }
 
-            function renderMessages(list) {
-                var items = (list && list.length) ? list.slice() : CONFIG.defaultMessages.slice();
-                items.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-                document.getElementById("msgList").innerHTML = items.map(function (m) {
-                    return '<div class="msg-item">' +
-                        '<div class="msg-head">' +
-                            '<span class="msg-author">' + escapeHtml(m.author || "匿名") + "</span>" +
-                            '<span class="msg-time">' + escapeHtml(formatTime(m.ts)) + "</span>" +
-                        "</div>" +
-                        '<div class="msg-text">' + escapeHtml(m.text || "") + "</div>" +
-                        "</div>";
+            document.getElementById("moodBtns").addEventListener("click", function (e) {
+                var btn = e.target.closest(".mood-chip");
+                if (!btn || !dbBase()) return;
+                var mood = btn.getAttribute("data-mood");
+                var note = document.getElementById("moodNoteInput").value.trim().slice(0, 40);
+                var payload = { mood: mood, note: note, ts: Date.now() };
+                fetch(dbBase() + "/moods/" + currentMoodRole + ".json", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                }).then(function () {
+                    document.getElementById("moodNoteInput").value = "";
+                    spawnHeart();
+                }).catch(function () {});
+            });
+
+            // ====== 2. 雙人圈圈叉叉 (/tictactoe) ======
+            var myMark = "O";
+            var tttPlayO = document.getElementById("tttPlayO");
+            var tttPlayX = document.getElementById("tttPlayX");
+            var tttBoardEl = document.getElementById("tttBoard");
+            var tttStatusEl = document.getElementById("tttStatus");
+            var tttState = { board: ["", "", "", "", "", "", "", "", ""], turn: "O" };
+
+            tttPlayO.addEventListener("click", function () { myMark = "O"; tttPlayO.classList.add("active"); tttPlayX.classList.remove("active"); renderTTT(); });
+            tttPlayX.addEventListener("click", function () { myMark = "X"; tttPlayX.classList.add("active"); tttPlayO.classList.remove("active"); renderTTT(); });
+
+            function checkWinner(b) {
+                var lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+                for (var i = 0; i < lines.length; i++) {
+                    var l = lines[i];
+                    if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return b[l[0]];
+                }
+                return b.every(function (c) { return c !== ""; }) ? "DRAW" : "";
+            }
+
+            function renderTTT() {
+                var b = Array.isArray(tttState.board) ? tttState.board : ["", "", "", "", "", "", "", "", ""];
+                var winner = checkWinner(b);
+                if (winner === "DRAW") tttStatusEl.textContent = "平手！再戰一局？";
+                else if (winner) tttStatusEl.textContent = (winner === "O" ? "O（大寶）" : "X（小寶）") + " 獲勝！";
+                else tttStatusEl.textContent = "輪到 " + (tttState.turn === "O" ? "O（大寶）" : "X（小寶）") + " 下棋";
+
+                tttBoardEl.innerHTML = b.map(function (val, idx) {
+                    var disabled = val !== "" || winner !== "" || tttState.turn !== myMark;
+                    return '<button type="button" class="ttt-cell" data-idx="' + idx + '"' + (disabled ? " disabled" : "") + '>' + escapeHtml(val) + '</button>';
                 }).join("");
             }
 
-            function fetchMessages() {
-                var endpoint = getMessagesEndpoint();
-                if (!endpoint) {
-                    msgSyncStatus.textContent = "尚未設定雲端同步網址";
-                    renderMessages(CONFIG.defaultMessages);
+            tttBoardEl.addEventListener("click", function (e) {
+                var cell = e.target.closest(".ttt-cell");
+                if (!cell || !dbBase()) return;
+                var idx = Number(cell.getAttribute("data-idx"));
+                var b = Array.isArray(tttState.board) ? tttState.board.slice() : ["", "", "", "", "", "", "", "", ""];
+                if (b[idx] !== "" || checkWinner(b) !== "" || tttState.turn !== myMark) return;
+                b[idx] = myMark;
+                var nextTurn = myMark === "O" ? "X" : "O";
+                fetch(dbBase() + "/tictactoe.json", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ board: b, turn: nextTurn, ts: Date.now() })
+                }).catch(function () {});
+            });
+
+            document.getElementById("tttResetBtn").addEventListener("click", function () {
+                if (!dbBase()) return;
+                fetch(dbBase() + "/tictactoe.json", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ board: ["", "", "", "", "", "", "", "", ""], turn: "O", ts: Date.now() })
+                }).catch(function () {});
+            });
+
+            // ====== 3. 悄悄話留言板：愛心 + 回覆 + Email 通知 ======
+            var msgSyncStatus = document.getElementById("msgSyncStatus");
+            var msgSubmitBtn = document.getElementById("msgSubmitBtn");
+            var msgRefreshBtn = document.getElementById("msgRefreshBtn");
+            var textInput = document.getElementById("textInput");
+            var msgListEl = document.getElementById("msgList");
+            var msgMap = {};
+            var openReplyId = null;
+
+            function renderMessagesFromMap() {
+                var entries = Object.keys(msgMap).map(function (k) {
+                    var item = msgMap[k];
+                    return item && item.text ? { id: k, data: item } : null;
+                }).filter(Boolean);
+
+                entries.sort(function (a, b) { return (b.data.ts || 0) - (a.data.ts || 0); });
+
+                if (!entries.length) {
+                    msgListEl.innerHTML = '<div class="msg-item"><div class="msg-text">目前還沒有悄悄話，快來留第一則吧！</div></div>';
+                    msgSyncStatus.textContent = "即時監聽中（0 則留言）";
                     return;
                 }
-                msgSyncStatus.textContent = "同步中...";
-                fetch(endpoint + "?t=" + Date.now(), { cache: "no-store" })
-                    .then(function (res) {
-                        if (!res.ok) throw new Error("HTTP " + res.status);
-                        return res.json();
-                    })
-                    .then(function (data) {
-                        var list = [];
-                        if (data && typeof data === "object") {
-                            Object.keys(data).forEach(function (k) {
-                                var item = data[k];
-                                if (item && item.text) list.push(item);
-                            });
-                        }
-                        renderMessages(list);
-                        msgSyncStatus.textContent = "已同步（" + list.length + " 則留言）";
-                    })
-                    .catch(function (err) {
-                        msgSyncStatus.textContent = "同步失敗：" + (err.message || "請檢查網址或規則");
-                    });
+
+                msgListEl.innerHTML = entries.map(function (entry) {
+                    var id = entry.id;
+                    var m = entry.data;
+                    var likes = Number(m.likes || 0);
+                    var repliesObj = m.replies && typeof m.replies === "object" ? m.replies : {};
+                    var repliesList = Object.keys(repliesObj).map(function (rk) { return repliesObj[rk]; }).filter(function (r) { return r && r.text; });
+                    repliesList.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+
+                    var repliesHtml = repliesList.map(function (r) {
+                        return '<div class="reply-item"><span class="reply-author">' + escapeHtml(r.author || "匿名") + '：</span>' + escapeHtml(r.text) + '</div>';
+                    }).join("");
+
+                    var replyFormHtml = openReplyId === id
+                        ? '<form class="reply-form" data-id="' + escapeHtml(id) + '">' +
+                            '<input type="text" class="reply-input" placeholder="寫下回覆..." maxlength="150" required>' +
+                            '<button type="submit" class="btn btn-sm">送出</button>' +
+                          '</form>'
+                        : "";
+
+                    return '<div class="msg-item">' +
+                        '<div class="msg-head">' +
+                            '<span class="msg-author">' + escapeHtml(m.author || "匿名") + '</span>' +
+                            '<span class="msg-time">' + escapeHtml(formatTime(m.ts)) + '</span>' +
+                        '</div>' +
+                        '<div class="msg-text">' + escapeHtml(m.text || "") + '</div>' +
+                        '<div class="msg-actions">' +
+                            '<button type="button" class="action-pill like-btn" data-id="' + escapeHtml(id) + '">💗 ' + likes + '</button>' +
+                            '<button type="button" class="action-pill reply-toggle-btn" data-id="' + escapeHtml(id) + '">💬 回覆 (' + repliesList.length + ')</button>' +
+                        '</div>' +
+                        ((repliesHtml || replyFormHtml) ? '<div class="replies-wrap">' + repliesHtml + replyFormHtml + '</div>' : '') +
+                    '</div>';
+                }).join("");
+
+                msgSyncStatus.textContent = "即時監聽中（" + entries.length + " 則留言）";
+            }
+
+            msgListEl.addEventListener("click", function (e) {
+                var likeBtn = e.target.closest(".like-btn");
+                if (likeBtn && dbBase()) {
+                    var id = likeBtn.getAttribute("data-id");
+                    var currentLikes = Number((msgMap[id] && msgMap[id].likes) || 0);
+                    fetch(dbBase() + "/messages/" + encodeURIComponent(id) + ".json", {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ likes: currentLikes + 1 })
+                    }).then(function () { spawnHeart(); }).catch(function () {});
+                    return;
+                }
+                var toggleBtn = e.target.closest(".reply-toggle-btn");
+                if (toggleBtn) {
+                    var rid = toggleBtn.getAttribute("data-id");
+                    openReplyId = openReplyId === rid ? null : rid;
+                    renderMessagesFromMap();
+                }
+            });
+
+            msgListEl.addEventListener("submit", function (e) {
+                var form = e.target.closest(".reply-form");
+                if (!form || !dbBase()) return;
+                e.preventDefault();
+                var id = form.getAttribute("data-id");
+                var input = form.querySelector(".reply-input");
+                var text = input.value.trim().slice(0, 150);
+                var author = (document.getElementById("authorInput").value.trim() || "匿名").slice(0, 20);
+                if (!text) return;
+                fetch(dbBase() + "/messages/" + encodeURIComponent(id) + "/replies.json", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ author: author, text: text, ts: Date.now() })
+                }).then(function () {
+                    openReplyId = null;
+                    spawnHeart();
+                }).catch(function () {});
+            });
+
+            function notifyByEmail(author, text) {
+                if (!EMAIL_NOTIFY_URL) return;
+                var sender = (author.indexOf("大寶") !== -1) ? "big" : ((author.indexOf("小寶") !== -1) ? "small" : "other");
+                fetch(EMAIL_NOTIFY_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ sender: sender, author: author, text: text })
+                }).catch(function () {});
             }
 
             document.getElementById("msgForm").addEventListener("submit", function (e) {
                 e.preventDefault();
                 var author = document.getElementById("authorInput").value.trim().slice(0, 20);
-                var text = document.getElementById("textInput").value.trim().slice(0, 300);
-                if (!author || !text) return;
-
-                var endpoint = getMessagesEndpoint();
-                if (!endpoint) {
-                    msgSyncStatus.textContent = "尚未設定 FIREBASE_DB_URL，無法送出同步留言";
-                    return;
-                }
+                var text = textInput.value.trim().slice(0, 300);
+                if (!author || !text || !dbBase()) return;
 
                 msgSubmitBtn.disabled = true;
                 msgSubmitBtn.textContent = "送出中...";
 
-                var payload = { author: author, text: text, ts: Date.now() };
-                fetch(endpoint, {
+                fetch(dbBase() + "/messages.json", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ author: author, text: text, ts: Date.now(), likes: 0 })
                 })
                     .then(function (res) {
                         if (!res.ok) throw new Error("HTTP " + res.status);
                         return res.json();
                     })
                     .then(function () {
-                        document.getElementById("textInput").value = "";
-                        burstHearts(6);
-                        fetchMessages();
+                        textInput.value = "";
+                        spawnHeart();
+                        notifyByEmail(author, text);
                     })
                     .catch(function (err) {
-                        msgSyncStatus.textContent = "送出失敗：" + (err.message || "請稍後再試");
+                        msgSyncStatus.textContent = "送出失敗：" + (err.message || "請檢查規則");
                     })
                     .finally(function () {
                         msgSubmitBtn.disabled = false;
@@ -718,16 +905,99 @@
                     });
             });
 
-            document.getElementById("msgRefreshBtn").addEventListener("click", fetchMessages);
+            // ====== 統一啟動 SSE 即時串流（有新資料才更新） ======
+            function openStream(path, onPutOrPatch) {
+                if (!window.EventSource || !dbBase()) return null;
+                var es = new EventSource(dbBase() + path + ".json");
+                es.addEventListener("put", function (e) { onPutOrPatch(e, false); });
+                es.addEventListener("patch", function (e) { onPutOrPatch(e, true); });
+                streams.push(es);
+                return es;
+            }
+
+            function startAllRealtime() {
+                stopAllStreams();
+                if (!dbBase()) {
+                    msgSyncStatus.textContent = "尚未設定雲端同步網址";
+                    return;
+                }
+
+                // 留言板
+                var msgEs = openStream("/messages", function (e, isPatch) {
+                    try {
+                        var payload = JSON.parse(e.data);
+                        if (!payload) return;
+                        var p = payload.path || "/";
+                        var d = payload.data;
+                        if (p === "/") {
+                            if (!isPatch) msgMap = (d && typeof d === "object") ? d : {};
+                            else if (d && typeof d === "object") {
+                                Object.keys(d).forEach(function (k) {
+                                    if (d[k] === null) delete msgMap[k];
+                                    else msgMap[k] = d[k];
+                                });
+                            }
+                        } else {
+                            var parts = p.replace(/^\/+/, "").split("/");
+                            var key = parts[0];
+                            if (parts.length === 1) {
+                                if (d === null) delete msgMap[key];
+                                else msgMap[key] = Object.assign({}, msgMap[key] || {}, d);
+                            } else if (parts[1] === "likes") {
+                                if (msgMap[key]) msgMap[key].likes = d;
+                            } else if (parts[1] === "replies") {
+                                if (msgMap[key]) {
+                                    if (!msgMap[key].replies) msgMap[key].replies = {};
+                                    if (parts.length === 2) msgMap[key].replies = d || {};
+                                    else msgMap[key].replies[parts[2]] = d;
+                                }
+                            }
+                        }
+                        renderMessagesFromMap();
+                    } catch (_) {}
+                });
+                if (msgEs) {
+                    msgEs.addEventListener("error", function () {
+                        msgSyncStatus.textContent = "即時連線中斷，可按重新整理";
+                    });
+                }
+
+                // 雙人心情狀態
+                var moodData = {};
+                openStream("/moods", function (e) {
+                    try {
+                        var payload = JSON.parse(e.data);
+                        if (!payload) return;
+                        if (payload.path === "/") moodData = payload.data || {};
+                        else {
+                            var role = payload.path.replace(/^\/+/, "");
+                            moodData[role] = payload.data;
+                        }
+                        renderMoods(moodData);
+                    } catch (_) {}
+                });
+
+                // 圈圈叉叉
+                openStream("/tictactoe", function (e) {
+                    try {
+                        var payload = JSON.parse(e.data);
+                        if (payload && payload.path === "/" && payload.data) {
+                            tttState = payload.data;
+                            renderTTT();
+                        }
+                    } catch (_) {}
+                });
+
+                renderTTT();
+            }
+
+            msgRefreshBtn.addEventListener("click", startAllRealtime);
+            window.addEventListener("beforeunload", stopAllStreams);
 
             if (isAuthed()) {
-                fetchMessages();
+                unlockView();
+                startAllRealtime();
             }
-            setInterval(function () {
-                if (isAuthed() && getMessagesEndpoint()) {
-                    fetchMessages();
-                }
-            }, 15000);
         })();
     </script>
 </body>
